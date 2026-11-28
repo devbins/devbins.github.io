@@ -55,7 +55,7 @@
 	<meta itemprop="description" content="为什么选择 uv 而不是 Conda？ uv 是由 Astral（Ruff 团队）使用 Rust 开发的现代 Python 包与项目管理工具。相比传统的 Conda，使用 uv 部署 ComfyUI 具有明显优势：">
 	<meta itemprop="datePublished" content="2026-11-28T00:00:00+00:00">
 	<meta itemprop="dateModified" content="2026-11-28T00:00:00+00:00">
-	<meta itemprop="wordCount" content="2616">
+	<meta itemprop="wordCount" content="2510">
 	<meta itemprop="keywords" content="Comfyui">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="ComfyUI 安装指南（基于 uv 包管理）">
@@ -75,7 +75,7 @@
 	<meta itemprop="description" content="为什么选择 uv 而不是 Conda？ uv 是由 Astral（Ruff 团队）使用 Rust 开发的现代 Python 包与项目管理工具。相比传统的 Conda，使用 uv 部署 ComfyUI 具有明显优势：">
 	<meta itemprop="datePublished" content="2026-11-28T00:00:00+00:00">
 	<meta itemprop="dateModified" content="2026-11-28T00:00:00+00:00">
-	<meta itemprop="wordCount" content="2616">
+	<meta itemprop="wordCount" content="2510">
 	<meta itemprop="keywords" content="Comfyui">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="ComfyUI 安装指南（基于 uv 包管理）">
@@ -163,7 +163,7 @@
         <div class="post-category">
             <a href="../../categories/ai/"> AI </a>
             </div>
-          <span class="more-meta"> 2616 words </span>
+          <span class="more-meta"> 2510 words </span>
           <span class="more-meta"> 6 mins read </span>
         
       </div>
@@ -226,10 +226,10 @@
 <h2 id="为什么选择-uv-而不是-conda">为什么选择 uv 而不是 Conda？</h2>
 <p><a href="https://docs.astral.sh/uv/">uv</a> 是由 Astral（Ruff 团队）使用 Rust 开发的现代 Python 包与项目管理工具。相比传统的 Conda，使用 <code>uv</code> 部署 ComfyUI 具有明显优势：</p>
 <ul>
-<li>*速度极快*：依赖解析与安装速度通常比 <code>pip</code> / <code>conda</code> 快 10–100 倍。</li>
-<li>*自带 Python 版本管理*：无需预装系统 Python 或 Miniconda，<del>uv</del> 可按需自动下载独立的 Python 解释器。</li>
-<li>*环境纯净轻量*：每个项目使用独立的 <code>.venv</code> 目录，不污染全局环境，磁盘占用远小于 Conda。</li>
-<li>*完全兼容 pip 生态*：ComfyUI 本体及海量自定义节点（Custom Nodes）均基于 <code>requirements.txt</code> ，使用 <code>uv pip</code> 可无缝兼容，避免 Conda 与 pip 混用导致的依赖冲突。</li>
+<li><strong>速度极快</strong> ：依赖解析与安装速度通常比 <code>pip</code> / <code>conda</code> 快 10–100 倍。</li>
+<li><strong>自带 Python 版本管理</strong> ：无需预装系统 Python 或 Miniconda，<del>uv</del> 可按需自动下载独立的 Python 解释器。</li>
+<li><strong>环境纯净轻量</strong> ：每个项目使用独立的 <code>.venv</code> 目录，不污染全局环境，磁盘占用远小于 Conda。</li>
+<li><strong>完全兼容 pip 生态</strong> ：ComfyUI 本体及海量自定义节点（Custom Nodes）均基于 <code>requirements.txt</code> ，使用 <code>uv pip</code> 可无缝兼容，避免 Conda 与 pip 混用导致的依赖冲突。</li>
 </ul>
 <figure><img src="../../images/comfyui/uv-vs-conda.jpg"
 			alt="Figure 1: Conda 与 uv 部署 ComfyUI 核心差异对比" width="100%"><figcaption>
@@ -277,7 +277,7 @@
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>brew install uv
 </span></span></code></pre></div><h4 id="windows--powershell">Windows (PowerShell)</h4>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>powershell -ExecutionPolicy ByPass -c <span style="color:#e6db74">&#34;irm https://astral.sh/uv/install.ps1 | iex&#34;</span>
-</span></span></code></pre></div><p>或使用 <del>winget</del>：</p>
+</span></span></code></pre></div><p>或使用 <code>winget</code> ：</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>winget install --id=astral-sh.uv -e
 </span></span></code></pre></div><h4 id="验证安装">验证安装</h4>
 <p>重新打开终端，执行以下命令确认 <code>uv</code> 可用：</p>
@@ -294,22 +294,22 @@
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git clone https://github.com/comfyanonymous/ComfyUI.git
 </span></span><span style="display:flex;"><span>cd ComfyUI
 </span></span></code></pre></div><h2 id="创建-python-虚拟环境">创建 Python 虚拟环境</h2>
-<p>ComfyUI 及其生态插件目前对 <strong>Python 3.12</strong> 兼容性最为成熟稳定。直接运行以下命令，<del>uv</del> 会自动检测（或下载）Python 3.12 并在当前目录创建 <code>.venv</code> 虚拟环境：</p>
+<p>ComfyUI 及其生态插件目前对 <strong>Python 3.12</strong> 兼容性最为成熟稳定。直接运行以下命令， <code>uv</code> 会自动检测（或下载）Python 3.12 并在当前目录创建 <code>.venv</code> 虚拟环境：</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv venv --python 3.12
 </span></span></code></pre></div><p>激活虚拟环境（可选）：</p>
 <ul>
-<li>*macOS / Linux*：
+<li><strong>macOS / Linux</strong> ：
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>source .venv/bin/activate
 </span></span></code></pre></div></li>
-<li>*Windows (PowerShell)*：
+<li><strong>Windows (PowerShell)</strong> ：
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>.venv\Scripts\Activate.ps1
 </span></span></code></pre></div></li>
-<li>*Windows (CMD)*：
+<li><strong>Windows (CMD)</strong> ：
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bat" data-lang="bat"><span style="display:flex;"><span>.venv\Scripts\activate.bat
 </span></span></code></pre></div></li>
 </ul>
 <blockquote>
-<p>提示：即使不手动激活虚拟环境， <code>uv pip</code> 也会自动识别当前目录下的 <code>.venv</code> ；启动时也可直接通过 <code>uv run --no-sync</code> 运行，无需手动 <del>activate</del>。</p>
+<p>提示：即使不手动激活虚拟环境， <code>uv pip</code> 也会自动识别当前目录下的 <code>.venv</code> ；启动时也可直接通过 <code>uv run --no-sync</code> 运行，无需手动 <code>activate</code> 。</p>
 </blockquote>
 <h2 id="安装-pytorch-与核心依赖">安装 PyTorch 与核心依赖</h2>
 <h3 id="第一步-按硬件平台安装-pytorch">第一步：按硬件平台安装 PyTorch</h3>
@@ -339,7 +339,7 @@
 </span></span></code></pre></div><p>预期输出应显示 <code>CUDA可用: True</code> （且版本号带有 <code>+cu126</code> / <code>+cu128</code> 后缀）或 <code>MPS可用: True</code> 。</p>
 <h2 id="推荐-启用内置-comfyui-manager">（推荐）启用内置 ComfyUI-Manager</h2>
 <p>新版 ComfyUI 已经原生内置集成了 ComfyUI-Manager，*无需再像早期教程那样手动 <code>git clone</code> 到 <code>custom_nodes/</code> 目录*。</p>
-<p>在源码部署模式下，只需安装仓库自带的 <code>manager_requirements.txt~，并在启动时附带 ~--enable-manager</code> 参数即可：</p>
+<p>在源码部署模式下，只需安装仓库自带的 <code>manager_requirements.txt</code> ，并在启动时附带 <code>--enable-manager</code> 参数即可：</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv pip install -r manager_requirements.txt
 </span></span></code></pre></div><blockquote>
 <p>注意：</p>
@@ -407,7 +407,7 @@
 </blockquote>
 <h2 id="启动-comfyui-重要-避开-uv-run-坑">启动 ComfyUI（重要：避开 <code>uv run</code> 坑）</h2>
 <h3 id="为什么不能直接执行-uv-run-main-dot-py">为什么不能直接执行 <code>uv run main.py</code> ？</h3>
-<p>ComfyUI 根目录存在 <code>pyproject.toml~，但其中只定义了项目元信息与代码检查配置，*并没有写 ~dependencies</code> 依赖列表*（依赖依然全部维护在 <code>requirements.txt</code> 中）。</p>
+<p>ComfyUI 根目录存在 <code>pyproject.toml</code> ，但其中只定义了项目元信息与代码检查配置， <strong>并没有写 <code>dependencies</code> 依赖列表</strong> （依赖依然全部维护在 <code>requirements.txt</code> 中）。</p>
 <p>如果直接运行 <code>uv run main.py</code> ， <code>uv</code> 会先自动触发 <code>uv sync</code> ，按空的 <code>pyproject.toml</code> 同步虚拟环境， <strong>把你刚装好的 <code>torch</code> 和所有依赖全部卸载清空</strong> ！</p>
 <figure><img src="../../images/comfyui/uv-run-pitfall.jpg"
 			alt="Figure 4: uv run main.py 触发清空依赖的原理与安全启动方式对比" width="100%"><figcaption>
@@ -500,8 +500,8 @@
 <h3 id="3-dot-某些自定义节点编译失败-缺少-c-plus-plus-构建工具">3. 某些自定义节点编译失败（缺少 C++ 构建工具）</h3>
 <p>若节点依赖包含需要本地编译的包（如 <code>insightface</code> ）：</p>
 <ul>
-<li>*Windows*：安装 Visual Studio Build Tools（勾选「使用 C++ 的桌面开发」）。</li>
-<li>*Linux (Debian/Ubuntu)*：运行 <code>sudo apt install build-essential python3-dev</code> 。</li>
+<li><strong>Windows</strong> ：安装 Visual Studio Build Tools（勾选「使用 C++ 的桌面开发」）。</li>
+<li><strong>Linux (Debian/Ubuntu)</strong> ：运行 <code>sudo apt install build-essential python3-dev</code> 。</li>
 </ul>
 
     </div>
