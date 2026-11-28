@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>ComfyUI 安装指南（基于 uv 包管理） - devbins blog</title>
+  <meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+<meta name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+
+<meta name="author" content="" /><meta name="description" content=" 为什么选择 uv 而不是 Conda？ uv 是由 Astral（Ruff 团队）使用 Rust 开发的现代 Python 包与项目管理工具。相比传统的 Conda，使用 uv 部署 ComfyUI 具有明显优势：
+" /><meta name="keywords" content="devbins, Emacs, ArchLinux" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.170.1 with theme even" />
+
+
+<link rel="canonical" href="http://devbins.github.io/post/comfyui-uv-install/" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+<link rel="manifest" href="../../manifest.json">
+<link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+<link href="../../sass/main.min.2affc4eeb082c85c753a996c155d83ad5d0f1b638993a18a46fbc26e5100a318.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
+
+
+<meta property="og:url" content="http://devbins.github.io/post/comfyui-uv-install/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="ComfyUI 安装指南（基于 uv 包管理）">
+	<meta property="og:description" content="为什么选择 uv 而不是 Conda？ uv 是由 Astral（Ruff 团队）使用 Rust 开发的现代 Python 包与项目管理工具。相比传统的 Conda，使用 uv 部署 ComfyUI 具有明显优势：">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-11-28T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-11-28T00:00:00+00:00">
+		<meta property="article:tag" content="Comfyui">
+
+	<meta itemprop="name" content="ComfyUI 安装指南（基于 uv 包管理）">
+	<meta itemprop="description" content="为什么选择 uv 而不是 Conda？ uv 是由 Astral（Ruff 团队）使用 Rust 开发的现代 Python 包与项目管理工具。相比传统的 Conda，使用 uv 部署 ComfyUI 具有明显优势：">
+	<meta itemprop="datePublished" content="2026-11-28T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-11-28T00:00:00+00:00">
+	<meta itemprop="wordCount" content="2616">
+	<meta itemprop="keywords" content="Comfyui">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="ComfyUI 安装指南（基于 uv 包管理）">
+	<meta name="twitter:description" content="为什么选择 uv 而不是 Conda？ uv 是由 Astral（Ruff 团队）使用 Rust 开发的现代 Python 包与项目管理工具。相比传统的 Conda，使用 uv 部署 ComfyUI 具有明显优势：">
+ <meta property="og:url" content="http://devbins.github.io/post/comfyui-uv-install/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="ComfyUI 安装指南（基于 uv 包管理）">
+	<meta property="og:description" content="为什么选择 uv 而不是 Conda？ uv 是由 Astral（Ruff 团队）使用 Rust 开发的现代 Python 包与项目管理工具。相比传统的 Conda，使用 uv 部署 ComfyUI 具有明显优势：">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-11-28T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-11-28T00:00:00+00:00">
+		<meta property="article:tag" content="Comfyui">
+
+	<meta itemprop="name" content="ComfyUI 安装指南（基于 uv 包管理）">
+	<meta itemprop="description" content="为什么选择 uv 而不是 Conda？ uv 是由 Astral（Ruff 团队）使用 Rust 开发的现代 Python 包与项目管理工具。相比传统的 Conda，使用 uv 部署 ComfyUI 具有明显优势：">
+	<meta itemprop="datePublished" content="2026-11-28T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-11-28T00:00:00+00:00">
+	<meta itemprop="wordCount" content="2616">
+	<meta itemprop="keywords" content="Comfyui">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="ComfyUI 安装指南（基于 uv 包管理）">
+	<meta name="twitter:description" content="为什么选择 uv 而不是 Conda？ uv 是由 Astral（Ruff 团队）使用 Rust 开发的现代 Python 包与项目管理工具。相比传统的 Conda，使用 uv 部署 ComfyUI 具有明显优势：">
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+</head>
+<body>
+  <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="../../" class="logo">devbins</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <a href="../../">
+        <li class="mobile-menu-item">Home</li>
+      </a><a href="../../post/">
+        <li class="mobile-menu-item">Archives</li>
+      </a><a href="../../tags/">
+        <li class="mobile-menu-item">Tags</li>
+      </a><a href="../../categories/">
+        <li class="mobile-menu-item">Categories</li>
+      </a><a href="../../about/">
+        <li class="mobile-menu-item">About</li>
+      </a>
+  </ul>
+
+  
+
+
+</nav>
+
+  <div class="container" id="mobile-panel">
+    <header id="header" class="header">
+        <div class="logo-wrapper">
+  <a href="../../" class="logo">devbins</a>
+</div>
+
+
+
+
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    <li class="menu-item">
+        <a class="menu-item-link" href="../../">Home</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../post/">Archives</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../tags/">Tags</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../categories/">Categories</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../about/">About</a>
+      </li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main id="main" class="main">
+      <div class="content-wrapper">
+        <div id="content" class="content">
+          <article class="post">
+    
+    <header class="post-header">
+      <h1 class="post-title">ComfyUI 安装指南（基于 uv 包管理）</h1>
+
+      <div class="post-meta">
+        <span class="post-time"> 2026-11-28 </span>
+        <div class="post-category">
+            <a href="../../categories/ai/"> AI </a>
+            </div>
+          <span class="more-meta"> 2616 words </span>
+          <span class="more-meta"> 6 mins read </span>
+        
+      </div>
+    </header>
+
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#为什么选择-uv-而不是-conda">为什么选择 uv 而不是 Conda？</a></li>
+    <li><a href="#环境准备">环境准备</a>
+      <ul>
+        <li><a href="#硬件与基础软件要求">硬件与基础软件要求</a></li>
+        <li><a href="#安装-uv">安装 uv</a></li>
+      </ul>
+    </li>
+    <li><a href="#安装流程总览与源码获取">安装流程总览与源码获取</a></li>
+    <li><a href="#创建-python-虚拟环境">创建 Python 虚拟环境</a></li>
+    <li><a href="#安装-pytorch-与核心依赖">安装 PyTorch 与核心依赖</a>
+      <ul>
+        <li><a href="#第一步-按硬件平台安装-pytorch">第一步：按硬件平台安装 PyTorch</a></li>
+        <li><a href="#第二步-安装-comfyui-其余依赖">第二步：安装 ComfyUI 其余依赖</a></li>
+        <li><a href="#第三步-验证-gpu-加速是否生效">第三步：验证 GPU 加速是否生效</a></li>
+      </ul>
+    </li>
+    <li><a href="#推荐-启用内置-comfyui-manager">（推荐）启用内置 ComfyUI-Manager</a></li>
+    <li><a href="#放置模型文件">放置模型文件</a></li>
+    <li><a href="#启动-comfyui-重要-避开-uv-run-坑">启动 ComfyUI（重要：避开 <code>uv run</code> 坑）</a>
+      <ul>
+        <li><a href="#为什么不能直接执行-uv-run-main-dot-py">为什么不能直接执行 <code>uv run main.py</code> ？</a></li>
+        <li><a href="#正确的三种启动方式">正确的三种启动方式</a></li>
+        <li><a href="#常用启动参数">常用启动参数</a></li>
+      </ul>
+    </li>
+    <li><a href="#日常维护与进阶技巧">日常维护与进阶技巧</a>
+      <ul>
+        <li><a href="#更新-comfyui">更新 ComfyUI</a></li>
+        <li><a href="#为手动安装的自定义节点安装依赖">为手动安装的自定义节点安装依赖</a></li>
+        <li><a href="#导出当前环境快照-便于备份与迁移">导出当前环境快照（便于备份与迁移）</a></li>
+        <li><a href="#国内网络加速配置">国内网络加速配置</a></li>
+      </ul>
+    </li>
+    <li><a href="#常见问题排查">常见问题排查</a>
+      <ul>
+        <li><a href="#1-dot-torch-dot-cuda-dot-is-available-返回-false">1. <code>torch.cuda.is_available()</code> 返回 <code>False</code></a></li>
+        <li><a href="#2-dot-误运行-uv-run-main-dot-py-导致报-modulenotfounderror">2. 误运行 <code>uv run main.py</code> 导致报 <code>ModuleNotFoundError</code></a></li>
+        <li><a href="#3-dot-某些自定义节点编译失败-缺少-c-plus-plus-构建工具">3. 某些自定义节点编译失败（缺少 C++ 构建工具）</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</div>
+    <div class="post-content">
+      <figure><img src="../../images/comfyui/cover.jpg"
+			alt="ComfyUI × uv 安装指南封面" width="100%">
+</figure>
+
+<h2 id="为什么选择-uv-而不是-conda">为什么选择 uv 而不是 Conda？</h2>
+<p><a href="https://docs.astral.sh/uv/">uv</a> 是由 Astral（Ruff 团队）使用 Rust 开发的现代 Python 包与项目管理工具。相比传统的 Conda，使用 <code>uv</code> 部署 ComfyUI 具有明显优势：</p>
+<ul>
+<li>*速度极快*：依赖解析与安装速度通常比 <code>pip</code> / <code>conda</code> 快 10–100 倍。</li>
+<li>*自带 Python 版本管理*：无需预装系统 Python 或 Miniconda，<del>uv</del> 可按需自动下载独立的 Python 解释器。</li>
+<li>*环境纯净轻量*：每个项目使用独立的 <code>.venv</code> 目录，不污染全局环境，磁盘占用远小于 Conda。</li>
+<li>*完全兼容 pip 生态*：ComfyUI 本体及海量自定义节点（Custom Nodes）均基于 <code>requirements.txt</code> ，使用 <code>uv pip</code> 可无缝兼容，避免 Conda 与 pip 混用导致的依赖冲突。</li>
+</ul>
+<figure><img src="../../images/comfyui/uv-vs-conda.jpg"
+			alt="Figure 1: Conda 与 uv 部署 ComfyUI 核心差异对比" width="100%"><figcaption>
+			<p><span class="figure-number">Figure 1: </span>Conda 与 uv 部署 ComfyUI 核心差异对比</p>
+		</figcaption>
+</figure>
+
+<h2 id="环境准备">环境准备</h2>
+<h3 id="硬件与基础软件要求">硬件与基础软件要求</h3>
+<table>
+	<thead>
+			<tr>
+					<th>项目</th>
+					<th>建议配置</th>
+					<th>说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>操作系统</td>
+					<td>Windows 10/11、Linux、macOS (Apple Silicon)</td>
+					<td>推荐使用 Linux 或 Windows + NVIDIA GPU</td>
+			</tr>
+			<tr>
+					<td>显卡 (GPU)</td>
+					<td>NVIDIA RTX 系列（推荐 8GB+ 显存）</td>
+					<td>也支持 Apple Silicon (MPS)、AMD ROCm (Linux) 或纯 CPU</td>
+			</tr>
+			<tr>
+					<td>显卡驱动</td>
+					<td>已安装最新官方驱动</td>
+					<td>NVIDIA 建议驱动支持 CUDA 12.6 / 12.8</td>
+			</tr>
+			<tr>
+					<td>Git</td>
+					<td>任意较新版本</td>
+					<td>用于拉取 ComfyUI 及自定义节点源码</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="安装-uv">安装 uv</h3>
+<h4 id="macos-linux">macOS / Linux</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -LsSf https://astral.sh/uv/install.sh | sh
+</span></span></code></pre></div><p>macOS 也可使用 Homebrew 安装：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>brew install uv
+</span></span></code></pre></div><h4 id="windows--powershell">Windows (PowerShell)</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>powershell -ExecutionPolicy ByPass -c <span style="color:#e6db74">&#34;irm https://astral.sh/uv/install.ps1 | iex&#34;</span>
+</span></span></code></pre></div><p>或使用 <del>winget</del>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>winget install --id=astral-sh.uv -e
+</span></span></code></pre></div><h4 id="验证安装">验证安装</h4>
+<p>重新打开终端，执行以下命令确认 <code>uv</code> 可用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv --version
+</span></span></code></pre></div><h2 id="安装流程总览与源码获取">安装流程总览与源码获取</h2>
+<p>整个部署过程只需五个核心步骤：创建独立 Python 3.12 环境 -&gt; 安装对应硬件的 PyTorch -&gt; 安装核心依赖 -&gt; 安装内置 Manager 依赖 -&gt; 使用安全方式启动。</p>
+<figure><img src="../../images/comfyui/install-workflow.jpg"
+			alt="Figure 2: 基于 uv 的 ComfyUI 五步部署流程图" width="100%"><figcaption>
+			<p><span class="figure-number">Figure 2: </span>基于 uv 的 ComfyUI 五步部署流程图</p>
+		</figcaption>
+</figure>
+
+<p>选择一个磁盘空间充足的目录（后续模型文件体积较大，建议预留 50GB 以上空间），克隆官方仓库：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git clone https://github.com/comfyanonymous/ComfyUI.git
+</span></span><span style="display:flex;"><span>cd ComfyUI
+</span></span></code></pre></div><h2 id="创建-python-虚拟环境">创建 Python 虚拟环境</h2>
+<p>ComfyUI 及其生态插件目前对 <strong>Python 3.12</strong> 兼容性最为成熟稳定。直接运行以下命令，<del>uv</del> 会自动检测（或下载）Python 3.12 并在当前目录创建 <code>.venv</code> 虚拟环境：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv venv --python 3.12
+</span></span></code></pre></div><p>激活虚拟环境（可选）：</p>
+<ul>
+<li>*macOS / Linux*：
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>source .venv/bin/activate
+</span></span></code></pre></div></li>
+<li>*Windows (PowerShell)*：
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>.venv\Scripts\Activate.ps1
+</span></span></code></pre></div></li>
+<li>*Windows (CMD)*：
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bat" data-lang="bat"><span style="display:flex;"><span>.venv\Scripts\activate.bat
+</span></span></code></pre></div></li>
+</ul>
+<blockquote>
+<p>提示：即使不手动激活虚拟环境， <code>uv pip</code> 也会自动识别当前目录下的 <code>.venv</code> ；启动时也可直接通过 <code>uv run --no-sync</code> 运行，无需手动 <del>activate</del>。</p>
+</blockquote>
+<h2 id="安装-pytorch-与核心依赖">安装 PyTorch 与核心依赖</h2>
+<h3 id="第一步-按硬件平台安装-pytorch">第一步：按硬件平台安装 PyTorch</h3>
+<p>请根据自己的显卡硬件，*选择对应的一条命令*执行。</p>
+<h4 id="nvidia-显卡-windows-linux">NVIDIA 显卡（Windows / Linux）</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 通用推荐：CUDA 12.6（适用于 RTX 20 / 30 / 40 系列等大多数 NVIDIA 显卡）</span>
+</span></span><span style="display:flex;"><span>uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># RTX 50 系列（Blackwell 架构）推荐：CUDA 12.8</span>
+</span></span><span style="display:flex;"><span>uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+</span></span></code></pre></div><h4 id="apple-silicon-macos-m1-m2-m3-m4">Apple Silicon（macOS M1/M2/M3/M4）</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv pip install torch torchvision torchaudio
+</span></span></code></pre></div><h4 id="amd-显卡-仅限-linux-rocm">AMD 显卡（仅限 Linux ROCm）</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 请根据系统已安装的 ROCm 版本调整版本号（如 rocm6.2.4 / rocm6.3）</span>
+</span></span><span style="display:flex;"><span>uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm6.2.4
+</span></span></code></pre></div><h4 id="仅使用-cpu-无独立显卡-推理较慢">仅使用 CPU（无独立显卡，推理较慢）</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+</span></span></code></pre></div><h3 id="第二步-安装-comfyui-其余依赖">第二步：安装 ComfyUI 其余依赖</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv pip install -r requirements.txt
+</span></span></code></pre></div><h3 id="第三步-验证-gpu-加速是否生效">第三步：验证 GPU 加速是否生效</h3>
+<p>安装完成后，强烈建议先验证 PyTorch 是否成功识别 GPU，防止 <code>torch</code> 被意外覆盖为 CPU 版本：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># NVIDIA CUDA 验证</span>
+</span></span><span style="display:flex;"><span>uv run --no-sync python -c <span style="color:#e6db74">&#34;import torch; print(&#39;PyTorch:&#39;, torch.__version__, &#39;| CUDA可用:&#39;, torch.cuda.is_available())&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Apple Silicon (macOS) MPS 验证</span>
+</span></span><span style="display:flex;"><span>uv run --no-sync python -c <span style="color:#e6db74">&#34;import torch; print(&#39;PyTorch:&#39;, torch.__version__, &#39;| MPS可用:&#39;, torch.backends.mps.is_available())&#34;</span>
+</span></span></code></pre></div><p>预期输出应显示 <code>CUDA可用: True</code> （且版本号带有 <code>+cu126</code> / <code>+cu128</code> 后缀）或 <code>MPS可用: True</code> 。</p>
+<h2 id="推荐-启用内置-comfyui-manager">（推荐）启用内置 ComfyUI-Manager</h2>
+<p>新版 ComfyUI 已经原生内置集成了 ComfyUI-Manager，*无需再像早期教程那样手动 <code>git clone</code> 到 <code>custom_nodes/</code> 目录*。</p>
+<p>在源码部署模式下，只需安装仓库自带的 <code>manager_requirements.txt~，并在启动时附带 ~--enable-manager</code> 参数即可：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv pip install -r manager_requirements.txt
+</span></span></code></pre></div><blockquote>
+<p>注意：</p>
+<ol>
+<li>若你使用的是官方 <strong>ComfyUI Desktop</strong> 桌面版，Manager 已默认内置并开启。</li>
+<li>请勿同时在 <code>custom_nodes/</code> 中保留旧版手动克隆的 <code>ComfyUI-Manager</code> 文件夹，以免与内置版本发生冲突。</li>
+</ol>
+</blockquote>
+<h2 id="放置模型文件">放置模型文件</h2>
+<p>启动前，请将下载的模型放入 <code>ComfyUI/models/</code> 对应的子目录中：</p>
+<figure><img src="../../images/comfyui/models-structure.jpg"
+			alt="Figure 3: ComfyUI 模型目录结构一览" width="100%"><figcaption>
+			<p><span class="figure-number">Figure 3: </span>ComfyUI 模型目录结构一览</p>
+		</figcaption>
+</figure>
+
+<table>
+	<thead>
+			<tr>
+					<th>模型类型</th>
+					<th>存放路径</th>
+					<th>常见用途</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>主模型 (Checkpoint)</td>
+					<td><code>models/checkpoints/</code></td>
+					<td>SD 1.5、SDXL 等完整打包模型</td>
+			</tr>
+			<tr>
+					<td>扩散模型 (UNet / DiT)</td>
+					<td><code>models/diffusion_models/</code></td>
+					<td>Flux、SD3.5、Wan、Qwen-Image 等分离权重</td>
+			</tr>
+			<tr>
+					<td>文本编码器</td>
+					<td><code>models/text_encoders/</code></td>
+					<td>CLIP、T5-XXL、UMT5 等编码器</td>
+			</tr>
+			<tr>
+					<td>VAE</td>
+					<td><code>models/vae/</code></td>
+					<td>图像编解码器</td>
+			</tr>
+			<tr>
+					<td>LoRA</td>
+					<td><code>models/loras/</code></td>
+					<td>风格/角色微调模型</td>
+			</tr>
+			<tr>
+					<td>ControlNet</td>
+					<td><code>models/controlnet/</code></td>
+					<td>姿态、边缘、深度等控制模型</td>
+			</tr>
+			<tr>
+					<td>放大模型</td>
+					<td><code>models/upscale_models/</code></td>
+					<td>RealESRGAN 等超分模型</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p>提示：如果你之前已经使用过其他 WebUI（如 AUTOMATIC1111 / Forge），可复制根目录的 <code>extra_model_paths.yaml.example</code> 为 <code>extra_model_paths.yaml</code> 并填写已有模型路径，实现模型共享，避免重复占用磁盘。</p>
+</blockquote>
+<h2 id="启动-comfyui-重要-避开-uv-run-坑">启动 ComfyUI（重要：避开 <code>uv run</code> 坑）</h2>
+<h3 id="为什么不能直接执行-uv-run-main-dot-py">为什么不能直接执行 <code>uv run main.py</code> ？</h3>
+<p>ComfyUI 根目录存在 <code>pyproject.toml~，但其中只定义了项目元信息与代码检查配置，*并没有写 ~dependencies</code> 依赖列表*（依赖依然全部维护在 <code>requirements.txt</code> 中）。</p>
+<p>如果直接运行 <code>uv run main.py</code> ， <code>uv</code> 会先自动触发 <code>uv sync</code> ，按空的 <code>pyproject.toml</code> 同步虚拟环境， <strong>把你刚装好的 <code>torch</code> 和所有依赖全部卸载清空</strong> ！</p>
+<figure><img src="../../images/comfyui/uv-run-pitfall.jpg"
+			alt="Figure 4: uv run main.py 触发清空依赖的原理与安全启动方式对比" width="100%"><figcaption>
+			<p><span class="figure-number">Figure 4: </span>uv run main.py 触发清空依赖的原理与安全启动方式对比</p>
+		</figcaption>
+</figure>
+
+<h3 id="正确的三种启动方式">正确的三种启动方式</h3>
+<p>推荐以下任意一种方式启动（附带 <code>--enable-manager</code> 开启内置插件管理器）：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 方式一（推荐，无需手动 activate）：使用 --no-sync 禁止触发项目同步</span>
+</span></span><span style="display:flex;"><span>uv run --no-sync main.py --enable-manager
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 方式二：先激活 .venv，再直接用 python 启动</span>
+</span></span><span style="display:flex;"><span>source .venv/bin/activate
+</span></span><span style="display:flex;"><span>python main.py --enable-manager
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 方式三：直接调用虚拟环境内的 Python 解释器（适合脚本/快捷方式）</span>
+</span></span><span style="display:flex;"><span>.venv/bin/python main.py --enable-manager
+</span></span></code></pre></div><p>看到终端输出 <code>To see the GUI go to: http://127.0.0.1:8188</code> 后，在浏览器中打开该地址即可使用。</p>
+<h3 id="常用启动参数">常用启动参数</h3>
+<table>
+	<thead>
+			<tr>
+					<th>参数</th>
+					<th>作用说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>--enable-manager</code></td>
+					<td>启用官方内置的 ComfyUI-Manager</td>
+			</tr>
+			<tr>
+					<td><code>--listen 0.0.0.0</code></td>
+					<td>允许局域网其他设备访问</td>
+			</tr>
+			<tr>
+					<td><code>--port 8188</code></td>
+					<td>自定义监听端口</td>
+			</tr>
+			<tr>
+					<td><code>--auto-launch</code></td>
+					<td>启动后自动打开浏览器</td>
+			</tr>
+			<tr>
+					<td><code>--lowvram</code></td>
+					<td>低显存模式（6GB–8GB 显存推荐）</td>
+			</tr>
+			<tr>
+					<td><code>--novram</code></td>
+					<td>极低显存模式（将大部分模型卸载到内存）</td>
+			</tr>
+			<tr>
+					<td><code>--cpu</code></td>
+					<td>强制使用纯 CPU 运行</td>
+			</tr>
+	</tbody>
+</table>
+<p>示例（启用 Manager + 局域网访问 + 自动打开浏览器）：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv run --no-sync main.py --enable-manager --listen 0.0.0.0 --port <span style="color:#ae81ff">8188</span> --auto-launch
+</span></span></code></pre></div><h2 id="日常维护与进阶技巧">日常维护与进阶技巧</h2>
+<h3 id="更新-comfyui">更新 ComfyUI</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git pull
+</span></span><span style="display:flex;"><span>uv pip install -r requirements.txt
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 若启用了内置 Manager，同步更新其依赖</span>
+</span></span><span style="display:flex;"><span>uv pip install -r manager_requirements.txt
+</span></span></code></pre></div><h3 id="为手动安装的自定义节点安装依赖">为手动安装的自定义节点安装依赖</h3>
+<p>当通过 <code>git clone</code> 在 <code>custom_nodes/</code> 下安装新节点时，使用 <code>uv pip</code> 快速补齐依赖：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv pip install -r custom_nodes/&lt;节点目录名&gt;/requirements.txt
+</span></span></code></pre></div><h3 id="导出当前环境快照-便于备份与迁移">导出当前环境快照（便于备份与迁移）</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv pip freeze &gt; requirements-lock.txt
+</span></span></code></pre></div><h3 id="国内网络加速配置">国内网络加速配置</h3>
+<p>如果拉取 Python 解释器或 PyPI 包较慢，可配置镜像环境变量（以清华源为例）：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># macOS / Linux（可写入 ~/.zshrc 或 ~/.bashrc）</span>
+</span></span><span style="display:flex;"><span>export UV_DEFAULT_INDEX<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;https://pypi.tuna.tsinghua.edu.cn/simple&#34;</span>
+</span></span><span style="display:flex;"><span>export UV_PYTHON_INSTALL_MIRROR<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;https://mirror.ghproxy.com/https://github.com/astral-sh/python-build-standalone/releases/download&#34;</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># Windows PowerShell（当前会话生效）</span>
+</span></span><span style="display:flex;"><span>$env:UV_DEFAULT_INDEX = <span style="color:#e6db74">&#34;https://pypi.tuna.tsinghua.edu.cn/simple&#34;</span>
+</span></span></code></pre></div><h2 id="常见问题排查">常见问题排查</h2>
+<h3 id="1-dot-torch-dot-cuda-dot-is-available-返回-false">1. <code>torch.cuda.is_available()</code> 返回 <code>False</code></h3>
+<p>可能原因包括：误装了 CPU 版 PyTorch，或安装某些自定义节点时被覆盖。强制重装 CUDA 版 PyTorch 即可修复：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv pip install --force-reinstall torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
+</span></span></code></pre></div><h3 id="2-dot-误运行-uv-run-main-dot-py-导致报-modulenotfounderror">2. 误运行 <code>uv run main.py</code> 导致报 <code>ModuleNotFoundError</code></h3>
+<p>说明 <code>uv sync</code> 已把 <code>.venv</code> 清空。先删除根目录意外生成的 <code>uv.lock</code> （如有），再重新安装依赖即可恢复：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rm -f uv.lock
+</span></span><span style="display:flex;"><span>uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
+</span></span><span style="display:flex;"><span>uv pip install -r requirements.txt
+</span></span><span style="display:flex;"><span>uv pip install -r manager_requirements.txt
+</span></span></code></pre></div><p>之后启动请务必使用 <code>uv run --no-sync main.py --enable-manager</code> 或激活环境后运行 <code>python main.py</code> 。</p>
+<h3 id="3-dot-某些自定义节点编译失败-缺少-c-plus-plus-构建工具">3. 某些自定义节点编译失败（缺少 C++ 构建工具）</h3>
+<p>若节点依赖包含需要本地编译的包（如 <code>insightface</code> ）：</p>
+<ul>
+<li>*Windows*：安装 Visual Studio Build Tools（勾选「使用 C++ 的桌面开发」）。</li>
+<li>*Linux (Debian/Ubuntu)*：运行 <code>sudo apt install build-essential python3-dev</code> 。</li>
+</ul>
+
+    </div>
+
+    <div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">Author</span>
+    <span class="item-content"></span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">LastMod</span>
+    <span class="item-content">
+        2026-11-28
+        
+    </span>
+  </p>
+  
+  <p class="copyright-item">
+    <span class="item-title">License</span>
+    <span class="item-content"><a rel="license noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></span>
+  </p>
+</div>
+
+
+<footer class="post-footer">
+      <div class="post-tags">
+          <a href="../../tags/comfyui/">comfyui</a>
+          </div>
+      <nav class="post-nav">
+        
+        <a class="next" href="../../post/deepseekharnessdesktop/">
+            <span class="next-text nav-default">DeepSeek Harness 桌面版登录送 6 元赠金</span>
+            <span class="next-text nav-mobile">Next</span>
+            <i class="iconfont icon-right"></i>
+          </a>
+      </nav>
+    </footer>
+  </article>
+        </div>
+        <div id="gitalk-container"></div>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+      var gitalk = new Gitalk({
+        id: '2026-11-28 00:00:00 \u002b0000 UTC',
+        title: 'ComfyUI 安装指南（基于 uv 包管理）',
+        clientID: '1234e4dd9e0ad49470be',
+        clientSecret: '9acb7351fca3dcca6d3cc50be8a1d2cf329f4163',
+        repo: 'devbins.github.io',
+        owner: 'devbins',
+        admin: ['devbins'],
+        body: decodeURI(location.href)
+      });
+      gitalk.render('gitalk-container');
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="https://github.com/gitalk/gitalk">comments powered by gitalk.</a></noscript>
+
+  
+
+  
+
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="social-links">
+      <a href="binshengh@gmail.com" class="iconfont icon-email" title="email"></a>
+      <a href="https://github.com/devbins" class="iconfont icon-github" title="github"></a>
+  
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io"
+      >Hugo</a
+    >
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme -
+    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even"
+      >Even</a
+    >
+  </span>
+
+  
+
+  <span class="copyright-year">
+    &copy;
+    2016 -
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span></span>
+  </span>
+</div>
+
+    </footer>
+
+    <div class="back-to-top" id="back-to-top">
+      <i class="iconfont icon-up"></i>
+    </div>
+  </div>
+  <script src="../../lib/highlight/highlight.pack.js?v=20171001"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+
+
+
+<script type="text/javascript" src="../../js/main.min.4ae89da218555efa0e7093a20b92017d2e1202b66fff9fc2edf4cb8d44b44c6e.js"></script>
+
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQCM0BT4H5"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-PQCM0BT4H5');
+        }
+      </script>
+
+
+
+
+
+
+</body>
+</html>
