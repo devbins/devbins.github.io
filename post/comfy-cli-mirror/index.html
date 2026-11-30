@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>用comfy-cli国内镜像高速下载 ComfyUI 模型 - devbins blog</title>
+  <meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+<meta name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+
+<meta name="author" content="" /><meta name="description" content="ComfyUI 生态的模型动辄数 GB～数十 GB，直连 Hugging Face 经常龟速或断连。借助官方命令行工具 comfy-cli，再配合 hf-mirror 或 ModelScope（魔搭） ，既能手动高速下载，也能结合内置的 Comfy Skill 让 AI Agent 一句话自动搞定。
+" /><meta name="keywords" content="devbins, Emacs, ArchLinux" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.170.1 with theme even" />
+
+
+<link rel="canonical" href="http://devbins.github.io/post/comfy-cli-mirror/" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+<link rel="manifest" href="../../manifest.json">
+<link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+<link href="../../sass/main.min.2affc4eeb082c85c753a996c155d83ad5d0f1b638993a18a46fbc26e5100a318.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
+
+
+<meta property="og:url" content="http://devbins.github.io/post/comfy-cli-mirror/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="用comfy-cli国内镜像高速下载 ComfyUI 模型">
+	<meta property="og:description" content="ComfyUI 生态的模型动辄数 GB～数十 GB，直连 Hugging Face 经常龟速或断连。借助官方命令行工具 comfy-cli，再配合 hf-mirror 或 ModelScope（魔搭） ，既能手动高速下载，也能结合内置的 Comfy Skill 让 AI Agent 一句话自动搞定。">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-11-30T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-11-30T00:00:00+00:00">
+
+	<meta itemprop="name" content="用comfy-cli国内镜像高速下载 ComfyUI 模型">
+	<meta itemprop="description" content="ComfyUI 生态的模型动辄数 GB～数十 GB，直连 Hugging Face 经常龟速或断连。借助官方命令行工具 comfy-cli，再配合 hf-mirror 或 ModelScope（魔搭） ，既能手动高速下载，也能结合内置的 Comfy Skill 让 AI Agent 一句话自动搞定。">
+	<meta itemprop="datePublished" content="2026-11-30T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-11-30T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1288">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="用comfy-cli国内镜像高速下载 ComfyUI 模型">
+	<meta name="twitter:description" content="ComfyUI 生态的模型动辄数 GB～数十 GB，直连 Hugging Face 经常龟速或断连。借助官方命令行工具 comfy-cli，再配合 hf-mirror 或 ModelScope（魔搭） ，既能手动高速下载，也能结合内置的 Comfy Skill 让 AI Agent 一句话自动搞定。">
+ <meta property="og:url" content="http://devbins.github.io/post/comfy-cli-mirror/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="用comfy-cli国内镜像高速下载 ComfyUI 模型">
+	<meta property="og:description" content="ComfyUI 生态的模型动辄数 GB～数十 GB，直连 Hugging Face 经常龟速或断连。借助官方命令行工具 comfy-cli，再配合 hf-mirror 或 ModelScope（魔搭） ，既能手动高速下载，也能结合内置的 Comfy Skill 让 AI Agent 一句话自动搞定。">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-11-30T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-11-30T00:00:00+00:00">
+
+	<meta itemprop="name" content="用comfy-cli国内镜像高速下载 ComfyUI 模型">
+	<meta itemprop="description" content="ComfyUI 生态的模型动辄数 GB～数十 GB，直连 Hugging Face 经常龟速或断连。借助官方命令行工具 comfy-cli，再配合 hf-mirror 或 ModelScope（魔搭） ，既能手动高速下载，也能结合内置的 Comfy Skill 让 AI Agent 一句话自动搞定。">
+	<meta itemprop="datePublished" content="2026-11-30T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-11-30T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1288">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="用comfy-cli国内镜像高速下载 ComfyUI 模型">
+	<meta name="twitter:description" content="ComfyUI 生态的模型动辄数 GB～数十 GB，直连 Hugging Face 经常龟速或断连。借助官方命令行工具 comfy-cli，再配合 hf-mirror 或 ModelScope（魔搭） ，既能手动高速下载，也能结合内置的 Comfy Skill 让 AI Agent 一句话自动搞定。">
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+</head>
+<body>
+  <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="../../" class="logo">devbins</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <a href="../../">
+        <li class="mobile-menu-item">Home</li>
+      </a><a href="../../post/">
+        <li class="mobile-menu-item">Archives</li>
+      </a><a href="../../tags/">
+        <li class="mobile-menu-item">Tags</li>
+      </a><a href="../../categories/">
+        <li class="mobile-menu-item">Categories</li>
+      </a><a href="../../about/">
+        <li class="mobile-menu-item">About</li>
+      </a>
+  </ul>
+
+  
+
+
+</nav>
+
+  <div class="container" id="mobile-panel">
+    <header id="header" class="header">
+        <div class="logo-wrapper">
+  <a href="../../" class="logo">devbins</a>
+</div>
+
+
+
+
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    <li class="menu-item">
+        <a class="menu-item-link" href="../../">Home</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../post/">Archives</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../tags/">Tags</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../categories/">Categories</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../about/">About</a>
+      </li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main id="main" class="main">
+      <div class="content-wrapper">
+        <div id="content" class="content">
+          <article class="post">
+    
+    <header class="post-header">
+      <h1 class="post-title">用comfy-cli国内镜像高速下载 ComfyUI 模型</h1>
+
+      <div class="post-meta">
+        <span class="post-time"> 2026-11-30 </span>
+        
+          <span class="more-meta"> 1288 words </span>
+          <span class="more-meta"> 3 mins read </span>
+        
+      </div>
+    </header>
+
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#一-安装并确认工作区">一、安装并确认工作区</a></li>
+    <li><a href="#二-先避坑-为什么只设-hf-endpoint-没用">二、先避坑：为什么只设 <code>HF_ENDPOINT</code> 没用？</a></li>
+    <li><a href="#三-使用镜像下载模型">三、使用镜像下载模型</a>
+      <ul>
+        <li><a href="#1-dot-hf-mirror-hugging-face-镜像-覆盖最全">1. hf-mirror（Hugging Face 镜像，覆盖最全）</a></li>
+        <li><a href="#2-dot-modelscope-魔搭社区-国内速度最稳">2. ModelScope（魔搭社区，国内速度最稳）</a></li>
+        <li><a href="#常用-relative-path-速查">常用 <code>--relative-path</code> 速查</a></li>
+      </ul>
+    </li>
+    <li><a href="#四-可选提速-aria2-多线程-plus-后台下载">四、可选提速： <code>aria2</code> 多线程 + 后台下载</a></li>
+    <li><a href="#五-进阶-配合-comfy-skill-让-ai-agent-全自动操作">五、进阶：配合 Comfy Skill，让 AI Agent 全自动操作</a>
+      <ul>
+        <li><a href="#1-dot-安装官方-comfy-skill">1. 安装官方 Comfy Skill</a></li>
+        <li><a href="#2-dot-给-agent-补一段镜像规则">2. 给 Agent 补一段镜像规则</a></li>
+        <li><a href="#3-dot-一句话驱动">3. 一句话驱动</a></li>
+      </ul>
+    </li>
+    <li><a href="#六-选型与排错速记">六、选型与排错速记</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+    <div class="post-content">
+      <p>ComfyUI 生态的模型动辄数 GB～数十 GB，直连 Hugging Face 经常龟速或断连。借助官方命令行工具 <a href="https://github.com/Comfy-Org/comfy-cli">comfy-cli</a>，再配合 <strong>hf-mirror</strong> 或 <strong>ModelScope（魔搭）</strong> ，既能手动高速下载，也能结合内置的 <strong>Comfy Skill</strong> 让 AI Agent 一句话自动搞定。</p>
+<h2 id="一-安装并确认工作区">一、安装并确认工作区</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pip install -U comfy-cli
+</span></span><span style="display:flex;"><span>comfy which                        <span style="color:#75715e"># 查看当前绑定的 ComfyUI 目录</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># comfy set-default /path/to/ComfyUI  # 如未绑定或多实例，设为默认工作区</span>
+</span></span></code></pre></div><h2 id="二-先避坑-为什么只设-hf-endpoint-没用">二、先避坑：为什么只设 <code>HF_ENDPOINT</code> 没用？</h2>
+<p><code>comfy-cli</code> 下载公开模型时直接用 <code>httpx</code> / <code>aria2</code> 请求原始链接， <strong>不会读取</strong> <code>HF_ENDPOINT</code> 。正确的用法是 <strong>直接把镜像站的文件直链传给</strong> <code>--url</code> ，同时注意三点：</p>
+<ol>
+<li>终端提示 <code>Model source is unknown; treating ... as a direct file URL</code> 属于正常现象；</li>
+<li>链接必须是 <code>/resolve/</code> 文件直链，不能用 <code>/blob/</code> 网页地址（否则会下成 HTML）；</li>
+<li>务必显式传入 <code>--relative-path</code> （落盘子目录）和纯文件名 <code>--filename</code> （不要带 <code>/</code> ），脚本或自动化执行时加上 <code>--skip-prompt</code> 。</li>
+</ol>
+<h2 id="三-使用镜像下载模型">三、使用镜像下载模型</h2>
+<h3 id="1-dot-hf-mirror-hugging-face-镜像-覆盖最全">1. hf-mirror（Hugging Face 镜像，覆盖最全）</h3>
+<p>把官方链接中的 <code>huggingface.co</code> 替换为 <code>hf-mirror.com</code> ，确保路径包含 <code>/resolve/</code> ：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>comfy --skip-prompt model download <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>--url <span style="color:#e6db74">&#34;https://hf-mirror.com/Comfy-Org/flux1-schnell/resolve/main/flux1-schnell-fp8.safetensors&#34;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --relative-path models/checkpoints <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --filename flux1-schnell-fp8.safetensors
+</span></span></code></pre></div><h3 id="2-dot-modelscope-魔搭社区-国内速度最稳">2. ModelScope（魔搭社区，国内速度最稳）</h3>
+<p>魔搭直链格式为 <code>https://www.modelscope.cn/models/&lt;owner&gt;/&lt;repo&gt;/resolve/master/&lt;filepath&gt;</code> （注意默认分支通常是 <code>master</code> 而非 <code>main</code> ，也可在模型文件页右键「下载」复制链接）：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>comfy --skip-prompt model download <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>--url <span style="color:#e6db74">&#34;https://www.modelscope.cn/models/AI-ModelScope/flux-fp8/resolve/master/flux1-dev-fp8-e4m3fn.safetensors&#34;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --relative-path models/diffusion_models <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --filename flux1-dev-fp8-e4m3fn.safetensors
+</span></span></code></pre></div><h3 id="常用-relative-path-速查">常用 <code>--relative-path</code> 速查</h3>
+<table>
+	<thead>
+			<tr>
+					<th>类型</th>
+					<th>目录</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>整合大模型</td>
+					<td><code>models/checkpoints</code></td>
+			</tr>
+			<tr>
+					<td>Diffusion / UNet（Flux / Wan / Qwen）</td>
+					<td><code>models/diffusion_models</code> （部分旧节点用 <code>models/unet</code> ）</td>
+			</tr>
+			<tr>
+					<td>Text Encoder / CLIP</td>
+					<td><code>models/text_encoders</code> （部分旧工作流用 <code>models/clip</code> ）</td>
+			</tr>
+			<tr>
+					<td>VAE / LoRA / ControlNet / 放大模型</td>
+					<td><code>models/vae</code> 、 <code>models/loras</code> 、 <code>models/controlnet</code> 、 <code>models/upscale_models</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="四-可选提速-aria2-多线程-plus-后台下载">四、可选提速： <code>aria2</code> 多线程 + 后台下载</h2>
+<p>大文件可切换到 <code>comfy-cli</code> 内置的 <code>aria2</code> 后端跑满带宽，并加 <code>--background</code> 放后台不阻塞终端：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. 安装依赖并启动 aria2 RPC（macOS: brew install aria2；Ubuntu: apt install aria2）</span>
+</span></span><span style="display:flex;"><span>pip install aria2p
+</span></span><span style="display:flex;"><span>aria2c --enable-rpc --rpc-listen-port<span style="color:#f92672">=</span><span style="color:#ae81ff">6800</span> --max-connection-per-server<span style="color:#f92672">=</span><span style="color:#ae81ff">16</span> --split<span style="color:#f92672">=</span><span style="color:#ae81ff">16</span> --continue<span style="color:#f92672">=</span>true -D
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 指向本地 aria2 服务并后台下载</span>
+</span></span><span style="display:flex;"><span>export COMFYUI_MANAGER_ARIA2_SERVER<span style="color:#f92672">=</span>http://localhost:6800
+</span></span><span style="display:flex;"><span>comfy --skip-prompt model download <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>--downloader aria2 --background <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --url <span style="color:#e6db74">&#34;https://hf-mirror.com/Comfy-Org/flux1-schnell/resolve/main/flux1-schnell-fp8.safetensors&#34;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --relative-path models/checkpoints <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --filename flux1-schnell-fp8.safetensors
+</span></span></code></pre></div><p>常用管理命令： <code>comfy model downloads</code> （任务列表）、 <code>comfy model download-status &lt;id&gt;</code> （进度）、 <code>comfy model download-cancel &lt;id&gt;</code> （取消）、 <code>comfy model list</code> （本地已安装模型）。</p>
+<h2 id="五-进阶-配合-comfy-skill-让-ai-agent-全自动操作">五、进阶：配合 Comfy Skill，让 AI Agent 全自动操作</h2>
+<p><code>comfy-cli</code> 内置了官方 Agent Skill，并原生支持 <code>--json</code> 结构化输出（ <code>envelope/1</code> ）和 <code>--background</code> 异步任务。配好之后，你无需自己拼命令、记目录或手动改链接。</p>
+<figure><img src="../../images/comfyui/comfy-skill-agent-workflow.jpg"
+			alt="Figure 1: 配合 comfy Skill 与镜像规则让 AI Agent 自动完成模型下载的流程"><figcaption>
+			<p><span class="figure-number">Figure 1: </span>配合 comfy Skill 与镜像规则让 AI Agent 自动完成模型下载的流程</p>
+		</figcaption>
+</figure>
+
+<h3 id="1-dot-安装官方-comfy-skill">1. 安装官方 Comfy Skill</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>comfy skills install   <span style="color:#75715e"># 或运行 comfy setup 一步完成环境与 Skill 配置</span>
+</span></span><span style="display:flex;"><span>comfy skills status    <span style="color:#75715e"># 确认安装状态</span>
+</span></span></code></pre></div><h3 id="2-dot-给-agent-补一段镜像规则">2. 给 Agent 补一段镜像规则</h3>
+<p>官方 Skill 默认走 Hugging Face 原站。在项目 <code>AGENTS.md</code> / <code>CLAUDE.md</code> 中加上下面几条规则即可：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-markdown" data-lang="markdown"><span style="display:flex;"><span><span style="color:#75715e">## ComfyUI 模型镜像下载规则
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">-</span> 使用 <span style="color:#e6db74">`comfy`</span> Skill 下载模型时优先用国内镜像直链：
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">-</span> Hugging Face 链接改写为 https://hf-mirror.com/&lt;owner&gt;/&lt;repo&gt;/resolve （勿仅依赖 <span style="color:#e6db74">`HF_ENDPOINT`</span>）；
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">-</span> 热门/国产模型可优先用 ModelScope 直链 <span style="color:#e6db74">`https://www.modelscope.cn/models/&lt;owner&gt;/&lt;repo&gt;/resolve/master/&lt;file&gt;`</span>。
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">-</span> 大文件默认加 <span style="color:#e6db74">`--background --json`</span>，用 <span style="color:#e6db74">`comfy --json model download-status &lt;id&gt;`</span> 轮询进度。
+</span></span></code></pre></div><h3 id="3-dot-一句话驱动">3. 一句话驱动</h3>
+<p>之后直接对 Claude Code / Cursor / Codex / Antigravity 等 Agent 说：</p>
+<blockquote>
+<p>检查 <code>workflow.json</code> 里本地缺哪些模型，用 hf-mirror 或 ModelScope 镜像后台帮我下到对应目录。</p>
+</blockquote>
+<p>Agent 会自动比对本地模型、转换镜像直链、选好目录并异步拉取完成。</p>
+<h2 id="六-选型与排错速记">六、选型与排错速记</h2>
+<ul>
+<li><strong>怎么选</strong> ：冷门/最新仓库或复现海外工作流优先 <strong>hf-mirror</strong> ；热门与国产模型追求稳且快优先 <strong>ModelScope</strong> 。</li>
+<li><strong>秒下完但只有几十 KB</strong> ：链接误用了 <code>/blob/</code> 网页地址，删掉重下并确认链接是 <code>/resolve/</code> 。</li>
+<li><strong>受限（Gated）模型</strong> ：镜像直链不自动带 <code>HF_TOKEN</code> ，建议改用 <code>HF_ENDPOINT=https://hf-mirror.com huggingface-cli download</code> 或在 ModelScope 找公开镜像。</li>
+</ul>
+
+    </div>
+
+    <div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">Author</span>
+    <span class="item-content"></span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">LastMod</span>
+    <span class="item-content">
+        2026-11-30
+        
+    </span>
+  </p>
+  
+  <p class="copyright-item">
+    <span class="item-title">License</span>
+    <span class="item-content"><a rel="license noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></span>
+  </p>
+</div>
+
+
+<footer class="post-footer">
+      
+      <nav class="post-nav">
+        
+        <a class="next" href="../../post/comfy-skill-auto-download-models/">
+            <span class="next-text nav-default">用comfy Skill 管理 ComfyUI：自动检测并下载工作流缺失模型</span>
+            <span class="next-text nav-mobile">Next</span>
+            <i class="iconfont icon-right"></i>
+          </a>
+      </nav>
+    </footer>
+  </article>
+        </div>
+        <div id="gitalk-container"></div>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+      var gitalk = new Gitalk({
+        id: '2026-11-30 00:00:00 \u002b0000 UTC',
+        title: '用comfy-cli国内镜像高速下载 ComfyUI 模型',
+        clientID: '1234e4dd9e0ad49470be',
+        clientSecret: '9acb7351fca3dcca6d3cc50be8a1d2cf329f4163',
+        repo: 'devbins.github.io',
+        owner: 'devbins',
+        admin: ['devbins'],
+        body: decodeURI(location.href)
+      });
+      gitalk.render('gitalk-container');
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="https://github.com/gitalk/gitalk">comments powered by gitalk.</a></noscript>
+
+  
+
+  
+
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="social-links">
+      <a href="binshengh@gmail.com" class="iconfont icon-email" title="email"></a>
+      <a href="https://github.com/devbins" class="iconfont icon-github" title="github"></a>
+  
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io"
+      >Hugo</a
+    >
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme -
+    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even"
+      >Even</a
+    >
+  </span>
+
+  
+
+  <span class="copyright-year">
+    &copy;
+    2016 -
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span></span>
+  </span>
+</div>
+
+    </footer>
+
+    <div class="back-to-top" id="back-to-top">
+      <i class="iconfont icon-up"></i>
+    </div>
+  </div>
+  <script src="../../lib/highlight/highlight.pack.js?v=20171001"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+
+
+
+<script type="text/javascript" src="../../js/main.min.4ae89da218555efa0e7093a20b92017d2e1202b66fff9fc2edf4cb8d44b44c6e.js"></script>
+
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQCM0BT4H5"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-PQCM0BT4H5');
+        }
+      </script>
+
+
+
+
+
+
+</body>
+</html>
