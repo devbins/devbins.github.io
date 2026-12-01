@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>comfy Skill 极简使用指南（本地版） - devbins blog</title>
+  <meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+<meta name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+
+<meta name="author" content="" /><meta name="description" content="前言 comfy Skill 让 AI Agent 通过 comfy CLI 直接驱动本地 ComfyUI，完成查模型、搭工作流、跑任务和回传预览。
+官方也支持 Comfy Cloud，不过我没用过云端，本文只写本地模式。
+" /><meta name="keywords" content="devbins, Emacs, ArchLinux" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.170.1 with theme even" />
+
+
+<link rel="canonical" href="http://devbins.github.io/post/comfy-skill-guide/" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+<link rel="manifest" href="../../manifest.json">
+<link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+<link href="../../sass/main.min.2affc4eeb082c85c753a996c155d83ad5d0f1b638993a18a46fbc26e5100a318.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
+
+
+<meta property="og:url" content="http://devbins.github.io/post/comfy-skill-guide/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="comfy Skill 极简使用指南（本地版）">
+	<meta property="og:description" content="前言 comfy Skill 让 AI Agent 通过 comfy CLI 直接驱动本地 ComfyUI，完成查模型、搭工作流、跑任务和回传预览。
+官方也支持 Comfy Cloud，不过我没用过云端，本文只写本地模式。">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-01T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-01T00:00:00+00:00">
+		<meta property="article:tag" content="ComfyUI">
+		<meta property="article:tag" content="Agent">
+		<meta property="article:tag" content="Skill">
+
+	<meta itemprop="name" content="comfy Skill 极简使用指南（本地版）">
+	<meta itemprop="description" content="前言 comfy Skill 让 AI Agent 通过 comfy CLI 直接驱动本地 ComfyUI，完成查模型、搭工作流、跑任务和回传预览。
+官方也支持 Comfy Cloud，不过我没用过云端，本文只写本地模式。">
+	<meta itemprop="datePublished" content="2026-12-01T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-01T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1135">
+	<meta itemprop="keywords" content="ComfyUI,Agent,Skill">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="comfy Skill 极简使用指南（本地版）">
+	<meta name="twitter:description" content="前言 comfy Skill 让 AI Agent 通过 comfy CLI 直接驱动本地 ComfyUI，完成查模型、搭工作流、跑任务和回传预览。
+官方也支持 Comfy Cloud，不过我没用过云端，本文只写本地模式。">
+ <meta property="og:url" content="http://devbins.github.io/post/comfy-skill-guide/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="comfy Skill 极简使用指南（本地版）">
+	<meta property="og:description" content="前言 comfy Skill 让 AI Agent 通过 comfy CLI 直接驱动本地 ComfyUI，完成查模型、搭工作流、跑任务和回传预览。
+官方也支持 Comfy Cloud，不过我没用过云端，本文只写本地模式。">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-01T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-01T00:00:00+00:00">
+		<meta property="article:tag" content="ComfyUI">
+		<meta property="article:tag" content="Agent">
+		<meta property="article:tag" content="Skill">
+
+	<meta itemprop="name" content="comfy Skill 极简使用指南（本地版）">
+	<meta itemprop="description" content="前言 comfy Skill 让 AI Agent 通过 comfy CLI 直接驱动本地 ComfyUI，完成查模型、搭工作流、跑任务和回传预览。
+官方也支持 Comfy Cloud，不过我没用过云端，本文只写本地模式。">
+	<meta itemprop="datePublished" content="2026-12-01T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-01T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1135">
+	<meta itemprop="keywords" content="ComfyUI,Agent,Skill">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="comfy Skill 极简使用指南（本地版）">
+	<meta name="twitter:description" content="前言 comfy Skill 让 AI Agent 通过 comfy CLI 直接驱动本地 ComfyUI，完成查模型、搭工作流、跑任务和回传预览。
+官方也支持 Comfy Cloud，不过我没用过云端，本文只写本地模式。">
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+</head>
+<body>
+  <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="../../" class="logo">devbins</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <a href="../../">
+        <li class="mobile-menu-item">Home</li>
+      </a><a href="../../post/">
+        <li class="mobile-menu-item">Archives</li>
+      </a><a href="../../tags/">
+        <li class="mobile-menu-item">Tags</li>
+      </a><a href="../../categories/">
+        <li class="mobile-menu-item">Categories</li>
+      </a><a href="../../about/">
+        <li class="mobile-menu-item">About</li>
+      </a>
+  </ul>
+
+  
+
+
+</nav>
+
+  <div class="container" id="mobile-panel">
+    <header id="header" class="header">
+        <div class="logo-wrapper">
+  <a href="../../" class="logo">devbins</a>
+</div>
+
+
+
+
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    <li class="menu-item">
+        <a class="menu-item-link" href="../../">Home</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../post/">Archives</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../tags/">Tags</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../categories/">Categories</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../about/">About</a>
+      </li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main id="main" class="main">
+      <div class="content-wrapper">
+        <div id="content" class="content">
+          <article class="post">
+    
+    <header class="post-header">
+      <h1 class="post-title">comfy Skill 极简使用指南（本地版）</h1>
+
+      <div class="post-meta">
+        <span class="post-time"> 2026-12-01 </span>
+        <div class="post-category">
+            <a href="../../categories/ai/"> AI </a>
+            </div>
+          <span class="more-meta"> 1135 words </span>
+          <span class="more-meta"> 3 mins read </span>
+        
+      </div>
+    </header>
+
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#前言">前言</a></li>
+    <li><a href="#安装与初始化">安装与初始化</a>
+      <ul>
+        <li><a href="#1-dot-安装-comfy-cli">1. 安装 <code>comfy-cli</code></a></li>
+        <li><a href="#2-dot-运行-comfy-setup">2. 运行 <code>comfy setup</code></a></li>
+        <li><a href="#3-dot-确认本地服务在线">3. 确认本地服务在线</a></li>
+      </ul>
+    </li>
+    <li><a href="#怎么用-直接对-agent-提需求">怎么用：直接对 Agent 提需求</a>
+      <ul>
+        <li><a href="#1-dot-单次出图-视频">1. 单次出图 / 视频</a></li>
+        <li><a href="#2-dot-套模板改参数-批量变体">2. 套模板改参数 / 批量变体</a></li>
+        <li><a href="#3-dot-复用与多阶段流程">3. 复用与多阶段流程</a></li>
+      </ul>
+    </li>
+    <li><a href="#底层流程一眼懂">底层流程一眼懂</a></li>
+    <li><a href="#本地常用配套-skill">本地常用配套 Skill</a></li>
+    <li><a href="#常见踩坑-3-条">常见踩坑（3 条）</a></li>
+    <li><a href="#总结">总结</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+    <div class="post-content">
+      <h2 id="前言">前言</h2>
+<p><code>comfy</code> Skill 让 AI Agent 通过 <code>comfy</code> CLI 直接驱动本地 ComfyUI，完成查模型、搭工作流、跑任务和回传预览。</p>
+<blockquote>
+<p>官方也支持 Comfy Cloud，不过我没用过云端，本文只写本地模式。</p>
+</blockquote>
+<h2 id="安装与初始化">安装与初始化</h2>
+<h3 id="1-dot-安装-comfy-cli">1. 安装 <code>comfy-cli</code></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv tool install comfy-cli
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 或</span>
+</span></span><span style="display:flex;"><span>pip install comfy-cli
+</span></span></code></pre></div><h3 id="2-dot-运行-comfy-setup">2. 运行 <code>comfy setup</code></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>comfy setup
+</span></span></code></pre></div><p>交互向导会一步完成：</p>
+<ul>
+<li>选 <code>local</code> 路由并设为默认</li>
+<li>设置项目目录（存放工作流、输入与输出）</li>
+<li>开启图片与视频预览</li>
+<li>自动检测本机 Coding Agent 并安装全套 <code>comfy</code> Skills</li>
+<li>验证本地 ComfyUI 连通性</li>
+</ul>
+<figure><img src="../../images/comfyui/setup-flow.jpg"
+			alt="Figure 1: comfy setup 本地初始化流程"><figcaption>
+			<p><span class="figure-number">Figure 1: </span><code>comfy setup</code> 本地初始化流程</p>
+		</figcaption>
+</figure>
+
+<p>如果是脚本或非交互环境，可以直接执行：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>comfy setup -y --where local
+</span></span></code></pre></div><p>后续单独升级 Skills，运行 <code>comfy skills install</code> 即可。</p>
+<h3 id="3-dot-确认本地服务在线">3. 确认本地服务在线</h3>
+<p>本地 ComfyUI 没启动时，运行 <code>comfy launch</code> 拉起；如果跑在非默认的 <code>8188</code> 端口（例如外部自启实例），设置环境变量即可：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>export COMFY_LOCAL_URL<span style="color:#f92672">=</span>http://127.0.0.1:8189
+</span></span><span style="display:flex;"><span>comfy --json env
+</span></span></code></pre></div><h2 id="怎么用-直接对-agent-提需求">怎么用：直接对 Agent 提需求</h2>
+<p>装好 Skill 后，不需要记一堆 CLI 命令，直接对 Agent 说话即可。</p>
+<h3 id="1-dot-单次出图-视频">1. 单次出图 / 视频</h3>
+<blockquote>
+<p>用我本地现有的模型，画一张赛博朋克雨夜的街景，出图后直接给我看效果。</p>
+</blockquote>
+<p>Agent 会先查本地模型与可用模板，提交任务并把成图直接展示在对话里。</p>
+<h3 id="2-dot-套模板改参数-批量变体">2. 套模板改参数 / 批量变体</h3>
+<blockquote>
+<p>找一个本地能跑的文生图模板，把提示词改成“极简白瓷茶杯”，顺便用 3 个不同 seed 批量出图对比。</p>
+</blockquote>
+<p>底层会自动走 <code>workflow slots</code> 查可调参数、 <code>set-slot</code> 改值或 <code>vary</code> 生成多组变体：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>comfy --json workflow slots wf.json
+</span></span><span style="display:flex;"><span>comfy workflow set-slot wf.json 6.text<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;极简白瓷茶杯&#34;</span>
+</span></span><span style="display:flex;"><span>comfy workflow vary wf.json --slot <span style="color:#e6db74">&#39;3.seed=[1,2,3]&#39;</span> --out-dir ./variants
+</span></span></code></pre></div><h3 id="3-dot-复用与多阶段流程">3. 复用与多阶段流程</h3>
+<blockquote>
+<p>在当前目录初始化一个 comfy 项目，把刚才调好的工作流存成可复用 recipe，后面我只改提示词反复跑。</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>comfy project init --where local
+</span></span><span style="display:flex;"><span>comfy --json workflow capture wf.json --name t2i --param 6.text<span style="color:#f92672">=</span>positive -o t2i.recipe.json
+</span></span><span style="display:flex;"><span>comfy --json workflow apply fresh.json --ops t2i.recipe.json --param positive<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;一只狐狸&#34;</span>
+</span></span></code></pre></div><p>初始化后会生成 <code>comfy.yaml</code> 以及 <code>assets/</code> 、 <code>fragments/</code> 、 <code>blueprints/</code> 、 <code>outputs/</code> 目录，素材统一放在 <code>assets/</code> 下管理。</p>
+<h2 id="底层流程一眼懂">底层流程一眼懂</h2>
+<p>每次下达任务，Agent 背后固定按四步走：</p>
+<figure><img src="../../images/comfyui/agent-loop.jpg"
+			alt="Figure 2: Agent 底层四步执行闭环"><figcaption>
+			<p><span class="figure-number">Figure 2: </span>Agent 底层四步执行闭环</p>
+		</figcaption>
+</figure>
+
+<ol>
+<li><strong>探索</strong> ：只读查询本地节点、模型、模板与槽位（ <code>nodes ls</code> / <code>model search</code> / <code>templates ls</code> / <code>workflow slots</code> ）。</li>
+<li><strong>构建</strong> ：简单微调用 <code>set-slot</code> ；结构改动或复用走 <code>workflow apply</code> 与 Recipe。</li>
+<li><strong>校验与异步运行</strong> ：先 <code>workflow validate</code> 预检，再 <code>comfy run</code> 异步提交，用 <code>jobs watch</code> 等结果。</li>
+<li><strong>回传预览</strong> ：通过 <code>comfy download</code> 收集成片；视频会用 <code>comfy preview</code> 抽帧拼成联系表，直接放进对话供你决定下一轮怎么改。</li>
+</ol>
+<h2 id="本地常用配套-skill">本地常用配套 Skill</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Skill</th>
+					<th>作用</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>comfy</code></td>
+					<td>核心入口：查节点/模型、建工作流、提交与下载</td>
+			</tr>
+			<tr>
+					<td><code>comfy-relay</code></td>
+					<td>结果展示规范：出图/视频后直接回传预览并快速迭代</td>
+			</tr>
+			<tr>
+					<td><code>comfy-debug</code></td>
+					<td>任务失败时按错误码自动定位原因并修复</td>
+			</tr>
+			<tr>
+					<td><code>comfy-director</code></td>
+					<td>多镜头叙事视频的剧本、连贯性与成片统筹</td>
+			</tr>
+			<tr>
+					<td><code>comfy-custom-nodes</code></td>
+					<td>编写或修复 ComfyUI 自定义节点</td>
+			</tr>
+	</tbody>
+</table>
+<p>其余 <code>comfy-run-on-cloud</code> 、 <code>comfy-build</code> 、 <code>comfy-deploy</code> 属于云端套件，没用过，这里略过。</p>
+<h2 id="常见踩坑-3-条">常见踩坑（3 条）</h2>
+<ul>
+<li><strong>端口不是 8188 连不上</strong> ：先配好 <code>COMFY_LOCAL_URL</code> ，不用每次命令都带 <code>--host</code> 和 <code>--port</code> 。</li>
+<li><strong>本地缺模型或节点</strong> ：Agent 会通过 <code>--check-local</code> 或 <code>templates check</code> 列出缺失清单，确认后再下载，避免盲跑失败。</li>
+<li><strong>别手改工作流 JSON</strong> ：手动改 <code>widgets_values</code> 或节点 ID 极易出错；统一让 Agent 用 <code>workflow slots</code> 、 <code>workflow apply</code> 或 Recipe 修改。</li>
+</ul>
+<h2 id="总结">总结</h2>
+<p>本地用好 <code>comfy</code> Skill 就两件事：先跑一遍 <code>comfy setup</code> 把路由和 Skills 装齐，之后只管对 Agent 提画面需求和修改意见，把查模型、改参数、排错和回传预览全交给它。</p>
+    </div>
+
+    <div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">Author</span>
+    <span class="item-content"></span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">LastMod</span>
+    <span class="item-content">
+        2026-12-01
+        
+    </span>
+  </p>
+  
+  <p class="copyright-item">
+    <span class="item-title">License</span>
+    <span class="item-content"><a rel="license noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></span>
+  </p>
+</div>
+
+
+<footer class="post-footer">
+      <div class="post-tags">
+          <a href="../../tags/comfyui/">ComfyUI</a>
+          <a href="../../tags/agent/">Agent</a>
+          <a href="../../tags/skill/">Skill</a>
+          </div>
+      <nav class="post-nav">
+        
+        <a class="next" href="../../post/comfy-cli-mirror/">
+            <span class="next-text nav-default">用comfy-cli国内镜像高速下载 ComfyUI 模型</span>
+            <span class="next-text nav-mobile">Next</span>
+            <i class="iconfont icon-right"></i>
+          </a>
+      </nav>
+    </footer>
+  </article>
+        </div>
+        <div id="gitalk-container"></div>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+      var gitalk = new Gitalk({
+        id: '2026-12-01 00:00:00 \u002b0000 UTC',
+        title: 'comfy Skill 极简使用指南（本地版）',
+        clientID: '1234e4dd9e0ad49470be',
+        clientSecret: '9acb7351fca3dcca6d3cc50be8a1d2cf329f4163',
+        repo: 'devbins.github.io',
+        owner: 'devbins',
+        admin: ['devbins'],
+        body: decodeURI(location.href)
+      });
+      gitalk.render('gitalk-container');
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="https://github.com/gitalk/gitalk">comments powered by gitalk.</a></noscript>
+
+  
+
+  
+
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="social-links">
+      <a href="binshengh@gmail.com" class="iconfont icon-email" title="email"></a>
+      <a href="https://github.com/devbins" class="iconfont icon-github" title="github"></a>
+  
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io"
+      >Hugo</a
+    >
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme -
+    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even"
+      >Even</a
+    >
+  </span>
+
+  
+
+  <span class="copyright-year">
+    &copy;
+    2016 -
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span></span>
+  </span>
+</div>
+
+    </footer>
+
+    <div class="back-to-top" id="back-to-top">
+      <i class="iconfont icon-up"></i>
+    </div>
+  </div>
+  <script src="../../lib/highlight/highlight.pack.js?v=20171001"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+
+
+
+<script type="text/javascript" src="../../js/main.min.4ae89da218555efa0e7093a20b92017d2e1202b66fff9fc2edf4cb8d44b44c6e.js"></script>
+
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQCM0BT4H5"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-PQCM0BT4H5');
+        }
+      </script>
+
+
+
+
+
+
+</body>
+</html>
