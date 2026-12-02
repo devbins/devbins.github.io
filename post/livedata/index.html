@@ -23,7 +23,7 @@
 
 
 
-<meta name="generator" content="Hugo 0.170.1 with theme even" />
+<meta name="generator" content="Hugo 0.171.0 with theme even" />
 
 
 <link rel="canonical" href="http://localhost:1313/post/livedata/" />
@@ -335,7 +335,7 @@
 </span></span><span style="display:flex;"><span>        }
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p><code>LifecycleBoundObserver</code> 继承 <code>ObserverWrapper</code> 实现了 <code>GenericLifecycleObserver</code> 。 <code>GenericLifecycleObserver</code> 是 <code>Lifecycle</code> 中的接口，里面只有一个方法 <code>onStateChanged</code> 。这个方法会在生命周期状态改变时被调用，所以这就是为什么生命周期发生改变 <code>LiveData</code> 可以监听到的原因。 关于 <code>Lifecycle</code> 这里简单提一下，有兴趣的可以查找相关资料。</p>
-<p>再来看 <code>onStateChanged</code> ，可以看到这里首先会判断 <code>LifecycleOwner</code> 的当前状态，如果当前状态是 <code>DESTROYED</code> ，会移除 <code>Observer</code> 。到这里就可以解释注释的第<a href="#orgc10b9ce">3</a>点了。</p>
+<p>再来看 <code>onStateChanged</code> ，可以看到这里首先会判断 <code>LifecycleOwner</code> 的当前状态，如果当前状态是 <code>DESTROYED</code> ，会移除 <code>Observer</code> 。到这里就可以解释注释的第<a href="../../post/livedata/#orgc10b9ce">3</a>点了。</p>
 <p>接下来通过 <code>shouldBeActive</code> 判断 <code>LifecycleOwner</code> 的当前状态是不是 <code>STARTED</code> 之后的。天真的我以为只要是生命周期 <code>STARTED</code> 之后的都会收到通知，但是点进去看，发现并不是如此。因为 <code>LifecycleOwner</code> 的 <code>State</code> 的顺序并不是照着生命周期的顺序来的。</p>
 <h2 id="lifecycle-dot-state">Lifecycle.State</h2>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">enum</span> State {
@@ -349,7 +349,7 @@
 </span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> compareTo(state) <span style="color:#f92672">&gt;=</span> 0;
 </span></span><span style="display:flex;"><span>        }
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>所以在 <code>isAtLeast</code> 中会比较两个 <code>State</code> 的是不是 <code>&gt;=0</code> ，也就是只有 <code>STARTED</code> 和 <code>RESUMED</code> 才满足条件。这也解释了为什么只有在激活转态才会收到通知，也就是第<a href="#orge7ad36f">2</a>点了。</p>
+</span></span></code></pre></div><p>所以在 <code>isAtLeast</code> 中会比较两个 <code>State</code> 的是不是 <code>&gt;=0</code> ，也就是只有 <code>STARTED</code> 和 <code>RESUMED</code> 才满足条件。这也解释了为什么只有在激活转态才会收到通知，也就是第<a href="../../post/livedata/#orge7ad36f">2</a>点了。</p>
 <p><code>shouldBeActive</code> 的返回值会传递给 <code>activeStateChanged</code> ，在 <code>activeStateChanged</code> 里最后面调用了 <code>dispatchingValue</code> ，并把自己传进去了。</p>
 <h2 id="dispatchingvalue">dispatchingValue</h2>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">dispatchingValue</span>(<span style="color:#a6e22e">@Nullable</span> ObserverWrapper initiator) {
