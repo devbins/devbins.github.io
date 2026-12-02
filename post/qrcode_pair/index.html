@@ -25,7 +25,7 @@
 
 
 
-<meta name="generator" content="Hugo 0.170.1 with theme even" />
+<meta name="generator" content="Hugo 0.171.0 with theme even" />
 
 
 <link rel="canonical" href="http://devbins.github.io/post/qrcode_pair/" />
@@ -231,7 +231,7 @@
 </span></span><span style="display:flex;"><span>WIFI:T:ADB;S:studio-0d6^I(ncs1;P:*pj3cLQLzt&lt;V;;
 </span></span></code></pre></div><p>可以发现不变的是 <code>WIFI:T:ADB;S:studio-</code> 看来是有固定的前缀，到这里就不太好猜接下来的字符表达的是什么意思，不过像这种没有意义的字符，很可能是随机生成的字符串，没多大的意义，主要是不能重复且随机。</p>
 <h3 id="从代码入手">从代码入手</h3>
-<p>经过二维码的分析，我们知道了二维码里面的字符是有一个固定的前缀，但是我们并不知道后面的规律是什么，所以我们还是需要从源码中看下能不能找出规律，代码主要在 <a href="https://cs.android.com/android-studio/platform/tools/adt/idea/+/mirror-goog-studio-master-dev:android-adb/src/com/android/tools/idea/adb/wireless/WiFiPairingServiceImpl.kt">WiFiPairingServiceImpl.kt - Android Code Search</a></p>
+<p>经过二维码的分析，我们知道了二维码里面的字符是有一个固定的前缀，但是我们并不知道后面的规律是什么，所以我们还是需要从源码中看下能不能找出规律，代码主要在 <a href="https://cs.android.com/android-studio/platform/tools/adt/idea/&#43;/mirror-goog-studio-master-dev:android-adb/src/com/android/tools/idea/adb/wireless/WiFiPairingServiceImpl.kt">WiFiPairingServiceImpl.kt - Android Code Search</a></p>
 <p>我们直接看生成二维码的代码</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#a6e22e">@UiThread</span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">WiFiPairingServiceImpl</span>(
@@ -283,7 +283,7 @@
 <h3 id="还做了啥">还做了啥？</h3>
 <p>从上面的分析，我们知道了二维码生成的规则，但是怎么手机扫一下码就连上了呢？</p>
 <p>所以我们猜测 <code>Android Studio</code> 在生成二维码的同时应该还做了其它事情，于是我们查看一下 <code>generateQrCode</code> 是在哪里调用的，看看这行代码附近有没有什么线索。</p>
-<p>通过搜索发现调用的地方在 <a href="https://cs.android.com/android-studio/platform/tools/adt/idea/+/mirror-goog-studio-main:android-adb/src/com/android/tools/idea/adb/wireless/QrCodeScanningController.kt;l=64?q=generateQrCode&amp;sq=&amp;ss=android-studio%2Fplatform%2Ftools%2Fadt%2Fidea">QrCodeScanningController.kt - Android Code Search</a> ，我提取了关键部分如下</p>
+<p>通过搜索发现调用的地方在 <a href="https://cs.android.com/android-studio/platform/tools/adt/idea/&#43;/mirror-goog-studio-main:android-adb/src/com/android/tools/idea/adb/wireless/QrCodeScanningController.kt;l=64?q=generateQrCode&amp;sq=&amp;ss=android-studio%2Fplatform%2Ftools%2Fadt%2Fidea">QrCodeScanningController.kt - Android Code Search</a> ，我提取了关键部分如下</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#a6e22e">@UiThread</span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">QrCodeScanningController</span>(
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> service: WiFiPairingService,
