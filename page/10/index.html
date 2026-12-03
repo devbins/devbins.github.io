@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-cn">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
   <title>devbins blog</title>
@@ -26,9 +26,9 @@
 <meta name="generator" content="Hugo 0.171.0 with theme even" />
 
 
-<link rel="canonical" href="http://localhost:1313/" />
-  <link href="http://localhost:1313/index.xml" rel="alternate" type="application/rss+xml" title="devbins blog" />
-  <link href="http://localhost:1313/index.xml" rel="feed" type="application/rss+xml" title="devbins blog" />
+<link rel="canonical" href="http://devbins.github.io/" />
+  <link href="http://devbins.github.io/index.xml" rel="alternate" type="application/rss+xml" title="devbins blog" />
+  <link href="http://devbins.github.io/index.xml" rel="feed" type="application/rss+xml" title="devbins blog" />
 <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 
 
-<meta property="og:url" content="http://localhost:1313/">
+<meta property="og:url" content="http://devbins.github.io/">
 	<meta property="og:site_name" content="devbins blog">
 	<meta property="og:title" content="devbins blog">
 	<meta property="og:description" content="devbins blog">
@@ -50,12 +50,12 @@
 
 	<meta itemprop="name" content="devbins blog">
 	<meta itemprop="description" content="devbins blog">
-	<meta itemprop="datePublished" content="2026-12-02T00:00:00+00:00">
-	<meta itemprop="dateModified" content="2026-12-02T00:00:00+00:00">
+	<meta itemprop="datePublished" content="2026-12-03T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-03T00:00:00+00:00">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="devbins blog">
 	<meta name="twitter:description" content="devbins blog">
- <meta property="og:url" content="http://localhost:1313/">
+ <meta property="og:url" content="http://devbins.github.io/">
 	<meta property="og:site_name" content="devbins blog">
 	<meta property="og:title" content="devbins blog">
 	<meta property="og:description" content="devbins blog">
@@ -64,8 +64,8 @@
 
 	<meta itemprop="name" content="devbins blog">
 	<meta itemprop="description" content="devbins blog">
-	<meta itemprop="datePublished" content="2026-12-02T00:00:00+00:00">
-	<meta itemprop="dateModified" content="2026-12-02T00:00:00+00:00">
+	<meta itemprop="datePublished" content="2026-12-03T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-03T00:00:00+00:00">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="devbins blog">
 	<meta name="twitter:description" content="devbins blog">
@@ -145,523 +145,529 @@
           <section id="posts" class="posts">
     <article class="post">
   <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/cmake/">CMake基础</a></h1>
+    <h1 class="post-title"><a class="post-link" href="../../post/gpg/">GPG加密一</a></h1>
     <div class="post-meta">
-      <span class="post-time"> 2020-12-06 </span>
+      <span class="post-time"> 2020-01-31 </span>
       <div class="post-category">
-          <a href="../../categories/c/c&#43;&#43;/"> C/C&#43;&#43; </a>
-          <a href="../../categories/cmake/"> CMake </a>
+          <a href="../../categories/linux/"> Linux </a>
+          <a href="../../categories/%E5%AE%89%E5%85%A8/"> 安全 </a>
           </div>
-        <span class="more-meta"> 1533 words </span>
+        <span class="more-meta"> 1950 words </span>
         <span class="more-meta"> 4 mins read </span>
     </div>
   </header>
   
   <div class="post-content">
     <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>自从 <code>AndroidStudio2.2</code> 开始支持 <code>CMAKE</code> 来构建 <code>C/C++</code> 程序之后，作为 <code>Android</code> 开发就可以使用 <code>CMake</code> 来替换 <code>Android.mk</code> 了。</p>
-<h2 id="基本使用">基本使用</h2>
-<p>在学习 <code>CMAKE</code> 之前，我们先来看一下如何使用 <code>CMAKE</code> 编译项目。假设 <code>CMakeLists.txt</code> 已经编写完毕，并且是正确的。</p>
+      <h2 id="gpg介绍">GPG介绍</h2>
+<p>提到 <code>GPG</code> 不得不提一下 <code>PGP(Pretty Good Privacy)</code> ， <code>PGP</code> 最开始是由 <code>Phil Zimmermann</code> 开发，开发的目的是为了躲避监视，如果文件在网络上明文传输，那是多么危险。 <code>PGP</code> 虽然受很多人喜爱，但是是个商业软件，不能自由使用。所以自由基金会决定自己开发一个取名叫 <code>GPG</code> ，这就是 <code>GPG</code> 的由来。 <code>GPG</code> 和 <code>PGP</code> 都遵循 <code>OpenPGP</code> 加解密标准， 现在 <code>PGP</code> 被赛门铁克公司收购了。</p>
     </div>
     <div class="read-more">
-      <a href="../../post/cmake/" class="read-more-link">Read more...</a>
+      <a href="../../post/gpg/" class="read-more-link">Read more...</a>
     </div>
   </div>
 </article>
 
     <article class="post">
   <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/ccls/">使用ccls作为C/C&#43;&#43;的补全方案</a></h1>
+    <h1 class="post-title"><a class="post-link" href="../../post/2019%E6%80%BB%E7%BB%93/">2019总结</a></h1>
     <div class="post-meta">
-      <span class="post-time"> 2020-09-06 </span>
+      <span class="post-time"> 2020-01-01 </span>
       <div class="post-category">
-          <a href="../../categories/c/c&#43;&#43;/"> C/C&#43;&#43; </a>
-          <a href="../../categories/emacs/"> Emacs </a>
-          <a href="../../categories/ccls/"> ccls </a>
-          <a href="../../categories/lsp/"> LSP </a>
+          <a href="../../categories/2019/"> 2019 </a>
           </div>
-        <span class="more-meta"> 1093 words </span>
-        <span class="more-meta"> 3 mins read </span>
+        <span class="more-meta"> 2220 words </span>
+        <span class="more-meta"> 5 mins read </span>
     </div>
   </header>
   
   <div class="post-content">
     <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>最近使用 <code>C/C++</code> 开发，在 <code>Emacs</code> 下使用 <code>Cmake</code> 作为编译工具，结合 <code>ccls</code> 进行代码补全，有着不错的体验，于是记录一下。</p>
+      <blockquote>
+<p>Photo by NordWood Themes on Unsplash</p>
+</blockquote>
+<h2 id="看书">看书</h2>
+<p>今年读书比较多，大多数是电子书。还有两本纸质书，其中一本是在书店里看完的，用了 4 天下班后的两个小时看完的，比较新奇的体验。</p>
+<p>我以前看书没有做笔记的习惯，有的能想起来书名，具体就要整本书的去找。如果不幸忘记，根本无从下手。所以今年用电子书看的会做一些笔记，看完之后会导出，然后使用 <code>Org Mode</code> 进行整理。这样提高了我查找的效率。</p>
     </div>
     <div class="read-more">
-      <a href="../../post/ccls/" class="read-more-link">Read more...</a>
+      <a href="../../post/2019%E6%80%BB%E7%BB%93/" class="read-more-link">Read more...</a>
     </div>
   </div>
 </article>
 
     <article class="post">
   <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/ros_workspace/">ROS 工作空间</a></h1>
+    <h1 class="post-title"><a class="post-link" href="../../post/parallel/">Parallels tools 安装失败</a></h1>
     <div class="post-meta">
-      <span class="post-time"> 2020-08-16 </span>
+      <span class="post-time"> 2019-10-27 </span>
       <div class="post-category">
-          <a href="../../categories/ros/"> ROS </a>
+          <a href="../../categories/linux/"> Linux </a>
           </div>
-        <span class="more-meta"> 925 words </span>
+        <span class="more-meta"> 774 words </span>
         <span class="more-meta"> 2 mins read </span>
     </div>
   </header>
   
   <div class="post-content">
     <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>上一篇讲了 <code>ROS</code> 的架构及文件系统，知道了 <code>ROS</code> 的相关文件存放在什么地方，都有哪些类型。</p>
-<p><code>ROS</code> 也提供了一系列方便的工具，让我们快速的访问 <code>ROS</code> 的功能包。</p>
-<p>这些功能都是 <code>ROS</code> 提供给我们的，当我们需要开发自己的功能包时，就需要用到工作空间了。</p>
+      <h2 id="缘由">缘由</h2>
+<p>最近做实验，需要一个新的 <code>Linux</code> 环境来折腾，于是就去下载了最新版的 <code>Manjaro</code> 。</p>
+<p>按照常规安装好虚拟机之后，我还会安装 <code>Parallels tools</code> 来更好的体验 <code>Linux</code> 。 <code>Parallels tools</code> 可以方便的在宿主机和虚拟机之间拷贝文件和共享文件，当然还有最重要的就是显示效果会好上一大截，鼠标移动不会卡顿，窗口的缩放可以自适应等，所以没有理由不装。</p>
+<p>在安装的过程中碰到了安装失败的情况，下面记录一下解决的过程。</p>
     </div>
     <div class="read-more">
-      <a href="../../post/ros_workspace/" class="read-more-link">Read more...</a>
+      <a href="../../post/parallel/" class="read-more-link">Read more...</a>
     </div>
   </div>
 </article>
 
     <article class="post">
   <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/rosfilesystem/">ROS文件系统</a></h1>
+    <h1 class="post-title"><a class="post-link" href="../../post/aosp/">用Docker下载AOSP源码</a></h1>
     <div class="post-meta">
-      <span class="post-time"> 2020-08-04 </span>
+      <span class="post-time"> 2019-10-23 </span>
       <div class="post-category">
-          <a href="../../categories/ros/"> ROS </a>
-          <a href="../../categories/linux/"> Linux </a>
+          <a href="../../categories/android/"> Android </a>
           </div>
-        <span class="more-meta"> 1626 words </span>
-        <span class="more-meta"> 4 mins read </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>在上一篇文章中，我们谈到了怎么在 <code>Arch</code> 系的 <code>Linux</code> 上安装 <code>ROS</code> ，这只是入门的第一步，接下来我们要来了解 <code>ROS</code> 的文件系统。</p>
-    </div>
-    <div class="read-more">
-      <a href="../../post/rosfilesystem/" class="read-more-link">Read more...</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/%E5%9C%A8arch%E4%B8%8A%E5%AE%89%E8%A3%85ros/">在Arch上安装ROS</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2020-07-25 </span>
-      <div class="post-category">
-          <a href="../../categories/ros/"> ROS </a>
-          <a href="../../categories/arch/"> Arch </a>
-          </div>
-        <span class="more-meta"> 1036 words </span>
+        <span class="more-meta"> 1415 words </span>
         <span class="more-meta"> 3 mins read </span>
     </div>
   </header>
   
   <div class="post-content">
     <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>上周开始，我在 <code>Arch</code> 上安装 <code>ROS</code> ，装了一周才搞定，记录一下碰到的问题。</p>
-<p>官方推荐使用 <code>Ubuntu</code> 来安装 <code>ROS</code> ，但是我比较喜欢 <code>Arch</code> 所以就尝试在 <code>Arch</code> 上安装， <code>Arch</code> 上安装 <code>ROS</code> 的资料还是比较少的，官网的教程并不是那么准确，有误导性，所以写下此文，希望能帮助有缘人。</p>
+      <h2 id="aosp-介绍">AOSP 介绍</h2>
+<p><code>AOSP</code> 是 Android 开放源码项目，通俗点就是整个 <code>Android</code> 的源码。有了 <code>AOSP</code> 我们就可以在源码的层面去了解整个 <code>Android</code> 系统。甚至可以自己基于 <code>AOSP</code> 去定制自己系统，这也是众多 <code>ROM</code> 的直接或间接起源。</p>
     </div>
     <div class="read-more">
-      <a href="../../post/%E5%9C%A8arch%E4%B8%8A%E5%AE%89%E8%A3%85ros/" class="read-more-link">Read more...</a>
+      <a href="../../post/aosp/" class="read-more-link">Read more...</a>
     </div>
   </div>
 </article>
 
     <article class="post">
   <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/gitgpg/">Windows 下的 Git 自带 GPG</a></h1>
+    <h1 class="post-title"><a class="post-link" href="../../post/plantuml/">在Emacs中用PlantUML画UML</a></h1>
     <div class="post-meta">
-      <span class="post-time"> 2020-06-29 </span>
+      <span class="post-time"> 2019-09-23 </span>
       <div class="post-category">
-          <a href="../../categories/git/"> Git </a>
-          <a href="../../categories/gpg/"> GPG </a>
-          <a href="../../categories/windows/"> Windows </a>
-          <a href="../../categories/emacs/"> Emacs </a>
+          <a href="../../categories/uml/"> uml </a>
+          <a href="../../categories/emacs/"> emacs </a>
           </div>
-        <span class="more-meta"> 421 words </span>
-        <span class="more-meta"> 1 min read </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>由于工作需要，需要使用 <code>Windows</code> ，在 <code>Windows</code> 中开发始终没有那么方便。最近在用 <code>Git</code> 提交代码时想用 <code>GPG</code> 进行签名，于是就下载了 <a href="https://www.gpg4win.org/">Gpg4win</a> 。</p>
-    </div>
-    <div class="read-more">
-      <a href="../../post/gitgpg/" class="read-more-link">Read more...</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/orgmode%E6%98%9F%E6%9C%9F%E4%B8%8D%E6%98%BE%E7%A4%BA/">Windows 下 Org-Mode 星期不显示</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2020-06-25 </span>
-      <div class="post-category">
-          <a href="../../categories/emacs/"> Emacs </a>
-          </div>
-        <span class="more-meta"> 77 words </span>
-        <span class="more-meta"> 1 min read </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-      <h2 id="现象">现象</h2>
-<p>这些日子切换到 <code>Windows</code> 下使用 <code>Emacs</code> ，在使用 <code>Org-Mode</code> 设置计划时间后，星期几显示不出来，如下所示
-<img src="../../images/org-weekly.png" alt=""></p>
-<h2 id="解决办法">解决办法</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>(setq system-time-locale &#34;C&#34;)
-</span></span></code></pre></div><h2 id="参考">参考</h2>
-<p><a href="https://emacs-china.org/t/topic/4513/8">org-mode中timestamp格式的设定 - Org-mode - Emacs China</a></p>
-    </div>
-    <div class="read-more">
-      <a href="../../post/orgmode%E6%98%9F%E6%9C%9F%E4%B8%8D%E6%98%BE%E7%A4%BA/" class="read-more-link">Read more...</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/rust%E5%AE%89%E8%A3%85/">Rust 环境搭建</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2020-06-15 </span>
-      <div class="post-category">
-          <a href="../../categories/rust/"> Rust </a>
-          </div>
-        <span class="more-meta"> 1207 words </span>
-        <span class="more-meta"> 3 mins read </span>
+        <span class="more-meta"> 2110 words </span>
+        <span class="more-meta"> 5 mins read </span>
     </div>
   </header>
   
   <div class="post-content">
     <div class="post-summary">
       <h2 id="简介">简介</h2>
-<p>早就听说 <code>Rust</code> 的大名， 近两年 <code>Rust</code> 发展的不错，从微软宣布要使用 <code>Rust</code> 来替代 <code>C/C++</code> 重写 <code>Windows</code> 组件，到 <code>Rust</code> 进入 <code>TIOBE</code> 排名前20，越来越受到开发的关注。</p>
-<p><code>Rust</code> 的官网介绍其是一门赋予每个人构建可靠且高效软件能力的语言。它的特点是：运行快，防止段错误，保证线程安全。</p>
+<p>平时需要画 <code>UML</code> 图，用的比较多的就是 <a href="http://staruml.io/">StarUML</a> 、 <code>Visio</code> 、 <code>Rational Rose</code> 。其中 <a href="http://staruml.io/">StarUML</a> 是跨平台的免费软件，相比其他的收费软件是个不错的选择。</p>
+<p>今天要介绍的是<a href="http://plantuml.com/zh/index">PlantUML</a>它是一个开源的用文字来描述的工具，简单来说就是用文字去写出各种 <code>UML</code> 图，而不是用鼠标去拖拽。上面介绍的工具都是通过鼠标去拖拽的方式去画出各种 <code>UML</code> 图。可能由于是个开发的缘故，天生就喜欢纯文本的东西，解析起来方便，占用内存小，改起来也方便，只要一个文本编辑器就可以改。当然我使用的原因是可以在 <code>Emacs</code> 中通过 <code>Org Mode</code> 结合 <code>Org-Babel</code> 使用，生成对应的 <code>UML</code> 图，所见即所得。</p>
+<p>这里有一个<a href="http://www.plantuml.com/plantuml/">在线体验</a>的网址，有兴趣可以点击链接，前去体验。</p>
     </div>
     <div class="read-more">
-      <a href="../../post/rust%E5%AE%89%E8%A3%85/" class="read-more-link">Read more...</a>
+      <a href="../../post/plantuml/" class="read-more-link">Read more...</a>
     </div>
   </div>
 </article>
 
     <article class="post">
   <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/parallel_manjaro/">Parallels Desktop 安装 Manjaro 无法进入安装界面的解决办法</a></h1>
+    <h1 class="post-title"><a class="post-link" href="../../post/tooth/">拔智齿</a></h1>
     <div class="post-meta">
-      <span class="post-time"> 2020-06-06 </span>
+      <span class="post-time"> 2019-09-15 </span>
       <div class="post-category">
-          <a href="../../categories/linux/"> Linux </a>
+          <a href="../../categories/%E7%94%9F%E6%B4%BB/"> 生活 </a>
           </div>
-        <span class="more-meta"> 1385 words </span>
-        <span class="more-meta"> 3 mins read </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>自从使用 <code>Manjaro 19</code> 开始，在 <code>Parallels Desktop</code> 中安装 <code>Manjaro</code> 发行版的时候，要不就卡在启动页面进不去安装页面，要不就是在安装 <code>Parallels Tools</code> 后卡在启动页面，折腾了许久，翻遍了各个论坛和帖子都没有找到解决方案，于是我有两种选择，一种是使用其他发行版(对我试了其他发行版)，另一种是用其它虚拟机软件(Virtual Box)。</p>
-    </div>
-    <div class="read-more">
-      <a href="../../post/parallel_manjaro/" class="read-more-link">Read more...</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/gradle/">Gradle入门</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2020-05-24 </span>
-      <div class="post-category">
-          <a href="../../categories/android/"> Android </a>
-          </div>
-        <span class="more-meta"> 1822 words </span>
-        <span class="more-meta"> 4 mins read </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>在前一篇文章我们讲了 <code>Groovy</code> ，有了 <code>Groovy</code> 的基础就能看懂 <code>Gradle</code> 里的语法。但是光有 <code>Groovy</code> 基础还是不够的， <code>Gradle</code> 提供了一些 <code>API</code> 让我们可以很方便的参与到项目的构建中。</p>
-    </div>
-    <div class="read-more">
-      <a href="../../post/gradle/" class="read-more-link">Read more...</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/groovy/">Groovy 入门</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2020-05-10 </span>
-      <div class="post-category">
-          <a href="../../categories/android/"> Android </a>
-          </div>
-        <span class="more-meta"> 2288 words </span>
+        <span class="more-meta"> 2002 words </span>
         <span class="more-meta"> 5 mins read </span>
     </div>
   </header>
   
   <div class="post-content">
     <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>在 <code>Android</code> 中现在默认的构建工具是 <code>Gradle</code> ，而 <code>Gradle</code> 构建工具是使用 <code>Groovy</code> 语言编写的，这就使得了解 <code>Groovy</code> 语言变得非常重要了。</p>
-<p>如果你不了解 <code>Groovy</code> 会以为 <code>build.gralde</code> 文件中写的就只是一些配置，其实并没有这么简单。之所以看起来项配置文件，是因为 <code>Groovy</code> 的闭包特性，让我们写起来简单，看起来像配置文件，这就降低了编写的门槛。使得我们可以专注于 <code>Android</code> 层面的业务逻辑。</p>
-<p>随着 <code>Android</code> 的发展，我们不能局限于应用层，在构建的过程我们也可以进行一些优化。今天就来学习一下 <code>Groovy</code> 这们语言。</p>
+      <blockquote>
+<p>Photo by Luigi Liccardo on Unsplash</p>
+</blockquote>
+<h2 id="智齿简介">智齿简介</h2>
+<p>引用一段<a href="https://baike.baidu.com/item/%E6%99%BA%E6%85%A7%E9%BD%BF/9756141?fr=aladdin">百度百科</a>的介绍。</p>
+<blockquote>
+<p>智齿也称智慧齿、是人类的第三磨牙，随着遗传基因的不同智齿一般会在 16-30 岁之间长出，也是人一生中最后长出的牙齿，所以它最靠近喉咙，因为此时期的人们心智比较成熟而得名。</p>
+</blockquote>
     </div>
     <div class="read-more">
-      <a href="../../post/groovy/" class="read-more-link">Read more...</a>
+      <a href="../../post/tooth/" class="read-more-link">Read more...</a>
     </div>
   </div>
 </article>
 
     <article class="post">
   <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/jmm/">Java 内存模型</a></h1>
+    <h1 class="post-title"><a class="post-link" href="../../post/uml/">UML类图</a></h1>
     <div class="post-meta">
-      <span class="post-time"> 2020-04-28 </span>
+      <span class="post-time"> 2019-09-11 </span>
       <div class="post-category">
-          <a href="../../categories/java/"> Java </a>
-          <a href="../../categories/jvm/"> JVM </a>
+          <a href="../../categories/uml/"> UML </a>
           </div>
-        <span class="more-meta"> 1641 words </span>
+        <span class="more-meta"> 797 words </span>
+        <span class="more-meta"> 2 mins read </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+      <h2 id="概述">概述</h2>
+<p>UML（Unified Modeling Language）统一建模语言，对于程序员来说接触比较多的就是类图了。在学习 <code>UML</code> 的时候没有好好学，导致后面许多别人画的类图看不懂，一些优秀的资料也看不懂，看到有 <code>UML</code> 的都会下意识的跳过，这样下去不行，所以回来学习 <code>UML</code> 相关知识。</p>
+    </div>
+    <div class="read-more">
+      <a href="../../post/uml/" class="read-more-link">Read more...</a>
+    </div>
+  </div>
+</article>
+
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="../../post/dockerfile/">Dockerfile</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2019-08-17 </span>
+      <div class="post-category">
+          <a href="../../categories/docker/"> Docker </a>
+          </div>
+        <span class="more-meta"> 1956 words </span>
         <span class="more-meta"> 4 mins read </span>
     </div>
   </header>
   
   <div class="post-content">
     <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>今天来学一下 <code>Java</code> 内存模型。</p>
-<h2 id="cpu-工作模型">CPU 工作模型</h2>
-<p>在学 <code>Java</code> 内存模型之前，我们来了解一下 <code>CPU</code> 的工作模型。</p>
-<p>现代计算机中的 <code>CPU</code> 的执行速度远高于内存的读取速度， <code>CPU</code> 每读取一次都要都要等待老半天，这样 <code>CPU</code> 就会有大量的时间在等待，而浪费了 <code>CPU</code> 的计算能力。</p>
+      <blockquote>
+<p>之前总结过 Docker 的使用,讲解了 Docker 的安装、相关概念以及基本使用。里面介绍的都是如何使用别人制作好的镜像，显然是不能满足我们的需要。接下来就来讲讲私人订制自己的镜像。</p>
+</blockquote>
     </div>
     <div class="read-more">
-      <a href="../../post/jmm/" class="read-more-link">Read more...</a>
+      <a href="../../post/dockerfile/" class="read-more-link">Read more...</a>
     </div>
   </div>
 </article>
 
     <article class="post">
   <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/classloader1/">Java 类的加载过程</a></h1>
+    <h1 class="post-title"><a class="post-link" href="../../post/rxlifecycle/">RxLifecycle 原理解析</a></h1>
     <div class="post-meta">
-      <span class="post-time"> 2020-04-25 </span>
+      <span class="post-time"> 2019-07-27 </span>
       <div class="post-category">
-          <a href="../../categories/jvm/"> JVM </a>
-          <a href="../../categories/java/"> Java </a>
+          <a href="../../categories/android/"> Android </a>
           </div>
-        <span class="more-meta"> 1980 words </span>
+        <span class="more-meta"> 1571 words </span>
         <span class="more-meta"> 4 mins read </span>
     </div>
   </header>
   
   <div class="post-content">
     <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>上次说到了类的加载器，分为 <code>BootstrapClassLoader</code> 、 <code>ExtClassLoader</code> 、 <code>AppClassLoader</code> 。具体是怎么加载的没说，这次来说一说类的加载过程，主要分为装载、链接、初始化。其中链接又可以分为验证、准备、解析。</p>
+      <h2 id="介绍">介绍</h2>
+<p>从名字中可以看出 <code>RxLifecycle</code> 和生命周期有关。也的确如此， <code>RxLifecycle</code> 通过监听生命周期的变化，来解决 <code>RxJava</code> 内存泄漏的问题。</p>
     </div>
     <div class="read-more">
-      <a href="../../post/classloader1/" class="read-more-link">Read more...</a>
+      <a href="../../post/rxlifecycle/" class="read-more-link">Read more...</a>
     </div>
   </div>
 </article>
 
     <article class="post">
   <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/https/">HTTPS 原理</a></h1>
+    <h1 class="post-title"><a class="post-link" href="../../post/hugo/">使用 hugo 搭建网站</a></h1>
     <div class="post-meta">
-      <span class="post-time"> 2020-04-23 </span>
+      <span class="post-time"> 2019-06-16 </span>
       <div class="post-category">
+          <a href="../../categories/hugo/"> hugo </a>
+          </div>
+        <span class="more-meta"> 670 words </span>
+        <span class="more-meta"> 2 mins read </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+      <blockquote>
+<p>hugo 是一个静态网站生成器，通过 hugo 可以快速生成属于你的静态网站。</p>
+</blockquote>
+<h2 id="安装-hugo">安装 hugo</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>brew install hugo
+</span></span></code></pre></div><h2 id="创建网站">创建网站</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>hugo new site blog
+</span></span></code></pre></div><h2 id="选择主题">选择主题</h2>
+<p>在<a href="https://themes.gohugo.io/">Hugo Themes</a>中选择一个喜欢的主题，下载到新 <code>themes</code> 目录下</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cd themes <span style="color:#f92672">&amp;&amp;</span> git clone https://github.com/budparr/gohugo-theme-ananke.git
+</span></span></code></pre></div><p>在网站根目录下的 <code>config.toml</code> 中把 <code>theme</code> 改成 <code>gohugo-theme-ananke</code></p>
+    </div>
+    <div class="read-more">
+      <a href="../../post/hugo/" class="read-more-link">Read more...</a>
+    </div>
+  </div>
+</article>
+
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="../../post/retrofit/">Retrofit 源码解析</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2018-12-02 </span>
+      <div class="post-category">
+          <a href="../../categories/android/"> Android </a>
           <a href="../../categories/http/"> HTTP </a>
-          <a href="../../categories/https/"> HTTPS </a>
           </div>
-        <span class="more-meta"> 2255 words </span>
-        <span class="more-meta"> 5 mins read </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-      <h2 id="为什么要有-https">为什么要有 HTTPS</h2>
-<p>做开发的都知道 <code>HTTP</code> 使用明文进行传输内容，就是在裸奔，一点安全感都没有。</p>
-<p>在传输的过程中任何一个节点都可以对内容进行监听，篡改，冒充。</p>
-<p>为了解决 <code>HTTP</code> 存在的这些问题就出现了 <code>HTTPS</code> 。</p>
-    </div>
-    <div class="read-more">
-      <a href="../../post/https/" class="read-more-link">Read more...</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/classloader/">ClassLoader</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2020-04-21 </span>
-      <div class="post-category">
-          <a href="../../categories/jvm/"> JVM </a>
-          <a href="../../categories/java/"> Java </a>
-          </div>
-        <span class="more-meta"> 1681 words </span>
-        <span class="more-meta"> 4 mins read </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>上一篇我们了解了字节码的结构，这些字节码文件都是什么时候被加载到内存中的，今天就来聊聊类加载。</p>
-    </div>
-    <div class="read-more">
-      <a href="../../post/classloader/" class="read-more-link">Read more...</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/class/">Java Class 探秘</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2020-04-17 </span>
-      <div class="post-category">
-          <a href="../../categories/java/"> Java </a>
-          </div>
-        <span class="more-meta"> 2621 words </span>
+        <span class="more-meta"> 2582 words </span>
         <span class="more-meta"> 6 mins read </span>
     </div>
   </header>
   
   <div class="post-content">
     <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p><code>Java</code> 开发都知道 <code>.java</code> 文件编译后得到的是 <code>.class</code> 文件，这个文件是 <code>Java</code> 虚拟机能够识别加载的文件。有了这个字节码文件 <code>Java</code> 实现一次编写到处运行才成为可能。</p>
-<p>然而我们平时都是写 <code>.java</code> 文件，很少接触 <code>.class</code> 文件，今天就来看看 <code>.class</code> 文件中有什么秘密，它长什么样子。</p>
+      <blockquote>
+<p>Retrofit 是 square 推出用来请求 RESTful 风格 API 的网络库，可以让开发人员快速开发 RESTful 风格的应用。</p>
+<p>本文基于 <code>retrofit2.5.0</code> 进行分析。</p>
+</blockquote>
     </div>
     <div class="read-more">
-      <a href="../../post/class/" class="read-more-link">Read more...</a>
+      <a href="../../post/retrofit/" class="read-more-link">Read more...</a>
     </div>
   </div>
 </article>
 
     <article class="post">
   <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/gc/">Java 垃圾回收机制</a></h1>
+    <h1 class="post-title"><a class="post-link" href="../../post/mu4e/">在 Emacs 中用 mu4e 来收邮件</a></h1>
     <div class="post-meta">
-      <span class="post-time"> 2020-04-13 </span>
+      <span class="post-time"> 2018-11-25 </span>
       <div class="post-category">
-          <a href="../../categories/java/"> Java </a>
-          <a href="../../categories/gc/"> GC </a>
-          <a href="../../categories/jvm/"> JVM </a>
-          </div>
-        <span class="more-meta"> 2157 words </span>
-        <span class="more-meta"> 5 mins read </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>之前我们介绍了 JVM 运行时内存是怎么分配的，其中方法区和堆是线程共享的，这里的对象如果不需要使用了，需要释放掉。</p>
-<p>但我们很少像 C/C++ 一样去自己管理，释放内存，这其中就要归功于 <code>Java GC</code> ，它在背后默默的工作着。</p>
-<p>虽然 <code>Java GC</code> 在背后默默的工作着，但是我们一直都不了解它，今天来看看它是怎么工作的，这样出现问题了才有应对之法。</p>
-    </div>
-    <div class="read-more">
-      <a href="../../post/gc/" class="read-more-link">Read more...</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/gitflow/">在 Emacs 中使用 Git Flow</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2020-04-12 </span>
-      <div class="post-category">
-          <a href="../../categories/git/"> Git </a>
           <a href="../../categories/emacs/"> Emacs </a>
+          <a href="../../categories/email/"> email </a>
           </div>
-        <span class="more-meta"> 1519 words </span>
-        <span class="more-meta"> 4 mins read </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-      <h2 id="git-flow-简介">Git Flow 简介</h2>
-<p>随着 <code>GitHub</code> 的流行，越来越多人开始使用 <code>Git</code> ， <code>Git</code> 的强大在于我们可以随时随地的创建分支。</p>
-<p>随时随地创建分支，给我带来了极大的方便，但同时，分支太多管理起来也是非常头疼。</p>
-<p><code>Git</code> 支持多人协作，如果没有一个规范的话，随着时间的变化，将会越来越难以管理。</p>
-<p>这时 <a href="https://nvie.com/posts/a-successful-git-branching-model/">Git Flow</a> 出现了，这个分支模型，为我们管理 <code>Git</code> 分支提供了一个模型，用来管理 <code>Git</code> 分支，有效的减少分支混乱不堪的情况。</p>
-    </div>
-    <div class="read-more">
-      <a href="../../post/gitflow/" class="read-more-link">Read more...</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/jvm/">JVM 运行时内存分配</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2020-04-11 </span>
-      <div class="post-category">
-          <a href="../../categories/java/"> Java </a>
-          <a href="../../categories/jvm/"> JVM </a>
-          </div>
-        <span class="more-meta"> 1907 words </span>
-        <span class="more-meta"> 4 mins read </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p><code>JVM</code> 是 <code>Java</code> 程序员绕不过去的坎，今天学习下 <code>Java</code> 虚拟机运行时是怎么分配内存的。</p>
-<p><code>JVM</code> 规范中规定， <code>JVM</code> 运行时内存分为程序计数器、虚拟机栈、本地方法栈、方法区、堆，这5个部分，如下图所示。</p>
-    </div>
-    <div class="read-more">
-      <a href="../../post/jvm/" class="read-more-link">Read more...</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="../../post/shortcutkey/">我的快捷键跨平台方案</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2020-03-24 </span>
-      <div class="post-category">
-          <a href="../../categories/shortcut/"> SHORTCUT </a>
-          </div>
-        <span class="more-meta"> 1357 words </span>
+        <span class="more-meta"> 1055 words </span>
         <span class="more-meta"> 3 mins read </span>
     </div>
   </header>
   
   <div class="post-content">
     <div class="post-summary">
-      <h2 id="前言">前言</h2>
-<p>我经常要在 macOS 和 Linux 下来回切换使用，使用的过程中，有许多不便之处。比如快捷键就是一个非常头疼的问题，需要记两套不同的快捷键，而且两个平台的键位还不一样。</p>
-<p>熟练使用快捷键可以成吨的提高效率。于是在两个平台之间使用我都要刻意去配置让两个平台的快捷键尽肯能的相似，这样开发效率才不会受到太多的影响。</p>
+      <blockquote>
+<p>使用 Emacs 的人喜欢把所有的事情都使用 emacs 来管理，总是把有意思的事情集成进 Emacs。其中乐趣（痛苦）只有折腾过才能体会。</p>
+<p>最近想在 Linux 中收发邮件，网页版使用起来多有不便，于是想着用 Emacs 来收发邮件岂不是很有趣。</p>
+<p>在 Emacs 中折腾邮件也是一件很费力的事，看了好多文章有用 guns、mu4e、Wander Lust 的。试了一下 mu4e 比较容易上手，就决定是它了。</p>
+</blockquote>
     </div>
     <div class="read-more">
-      <a href="../../post/shortcutkey/" class="read-more-link">Read more...</a>
+      <a href="../../post/mu4e/" class="read-more-link">Read more...</a>
+    </div>
+  </div>
+</article>
+
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="../../post/nexus3/">在 Docker 中使用 nexus3 构建 Android 私有仓库</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2018-11-05 </span>
+      <div class="post-category">
+          <a href="../../categories/android/"> Android </a>
+          <a href="../../categories/docker/"> Docker </a>
+          <a href="../../categories/nexus/"> Nexus </a>
+          </div>
+        <span class="more-meta"> 1002 words </span>
+        <span class="more-meta"> 3 mins read </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+      <blockquote>
+<p>在 Android 中使用第三库有两种方式，第一种是把 jar 文件放到 libs 目录下作为 library 引用，第二种需要开发者把编译好的 jar 包上传到类似 maven 这种中央仓库，然后在项目中添加依赖就可以了。</p>
+<p>使用 jcenter 来管理第三方库在升级版本时非常方便，只需要更改版本号就可以了。不然每次版本升级都需要到指定的地方下载下来，然后替换旧版本，这样就非常麻烦。但是 maven 是所有人员都可以访问的，有一些公司的项目是不能公开，所以需要我们搭建自己的 maven 仓库，这就是本文要讲的。</p>
+</blockquote>
+    </div>
+    <div class="read-more">
+      <a href="../../post/nexus3/" class="read-more-link">Read more...</a>
+    </div>
+  </div>
+</article>
+
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="../../post/linuxsvn/">Linux 下 svn 使用</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2018-11-04 </span>
+      <div class="post-category">
+          <a href="../../categories/svn/"> SVN </a>
+          </div>
+        <span class="more-meta"> 1370 words </span>
+        <span class="more-meta"> 3 mins read </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+      <blockquote>
+<p>在上一篇文章中讲到了在 Linux 下搭建 SVN 服务器，其实在工作中我们用的比较多的还是代码管理，这篇文章就来聊一聊在 Linux 下用 svn 管理代码。</p>
+</blockquote>
+    </div>
+    <div class="read-more">
+      <a href="../../post/linuxsvn/" class="read-more-link">Read more...</a>
+    </div>
+  </div>
+</article>
+
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="../../post/svnserve/">Linux 下 svn 服务搭建</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2018-10-28 </span>
+      <div class="post-category">
+          <a href="../../categories/svn/"> SVN </a>
+          </div>
+        <span class="more-meta"> 1086 words </span>
+        <span class="more-meta"> 3 mins read </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+      <h2 id="安装">安装</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>sudo apt install subversion
+</span></span></code></pre></div>
+    </div>
+    <div class="read-more">
+      <a href="../../post/svnserve/" class="read-more-link">Read more...</a>
+    </div>
+  </div>
+</article>
+
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="../../post/jenkins/">在 Docker 中用 Jenkins 搭建 Android 自动化打包</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2018-10-02 </span>
+      <div class="post-category">
+          <a href="../../categories/android/"> Android </a>
+          <a href="../../categories/ci/"> CI </a>
+          <a href="../../categories/docker/"> Docker </a>
+          <a href="../../categories/jenkins/"> Jenkins </a>
+          </div>
+        <span class="more-meta"> 1934 words </span>
+        <span class="more-meta"> 4 mins read </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+      <blockquote>
+<p>Jenkins 是一个持续集成的工具，帮你构建和打包自动化，不用手动做这些操作。构建完成后可以帮你上传到第三方测试平台，或者做其他一些操作。例如：发送邮件通知测试人员可以开始测试了，邮件中包含下载地址，或者二维码。整个流程不需要手动管理，非常高效。</p>
+</blockquote>
+    </div>
+    <div class="read-more">
+      <a href="../../post/jenkins/" class="read-more-link">Read more...</a>
+    </div>
+  </div>
+</article>
+
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="../../post/archlinux%E5%AE%89%E8%A3%85uefi/">ArchLinux 安装 UEFI &#43; GPT</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2018-09-28 </span>
+      <div class="post-category">
+          <a href="../../categories/linux/"> Linux </a>
+          </div>
+        <span class="more-meta"> 324 words </span>
+        <span class="more-meta"> 1 min read </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+      <blockquote>
+<p>之前写过一篇 Arch Linux 安装的文章，不过那是使用 MBR 引导的，但是现在很多机器都已经使用上 UEFI 了，这里就是在 UEFI 上的实践。</p>
+<p>本篇文章只讲和 MBR 不一样的地方，不然文章会显得啰嗦很长。MBR 安装方式会在文末给出链接，两篇结合起来看会好点。</p>
+</blockquote>
+    </div>
+    <div class="read-more">
+      <a href="../../post/archlinux%E5%AE%89%E8%A3%85uefi/" class="read-more-link">Read more...</a>
+    </div>
+  </div>
+</article>
+
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="../../post/archlinux/">Arch Linux 安装</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2018-08-03 </span>
+      <div class="post-category">
+          <a href="../../categories/linux/"> Linux </a>
+          </div>
+        <span class="more-meta"> 1664 words </span>
+        <span class="more-meta"> 4 mins read </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+      <p>今年开始我一直使用 <code>Manjaro</code> ，这是一个基于 <code>Arch</code> 的发行版，有较友好的安装界面。省去了不少折腾，但是这也带来了一些问题，你不知道有些东西是没有必要的，驱动怎么安装，分区怎么分。从头开始会让你更了解 <code>Linux</code> ，虽然这么说，但我还是没有选择折腾，直到最近在升级的时候有线网卡找不到了，一下子和全球的人失去了联系，进入了孤岛，这是多么痛苦的一件事。于是下定决心，折腾一下。</p>
+<p>本文不适合一点 Linux 都不懂的小白，至少你有使用过，懂得基本命令。如果你是新手 <code>Manjaro</code> 或者 <code>Ubuntu</code> 可能会适合你。</p>
+<p>本文教程需要你准备一个额外的 4G U 盘，制作环境是 Linux。</p>
+    </div>
+    <div class="read-more">
+      <a href="../../post/archlinux/" class="read-more-link">Read more...</a>
+    </div>
+  </div>
+</article>
+
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="../../post/%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F/">单例模式的多种写法</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2018-07-11 </span>
+      <div class="post-category">
+          <a href="../../categories/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/"> 设计模式 </a>
+          <a href="../../categories/java/"> Java </a>
+          </div>
+        <span class="more-meta"> 1125 words </span>
+        <span class="more-meta"> 3 mins read </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+      <h2 id="单例模式介绍">单例模式介绍</h2>
+<p>单例模式算是平常用的比较多的，而且也比较简单的模式之一。单例模式的作用就是保证在程序中只有一个实例存在。</p>
+    </div>
+    <div class="read-more">
+      <a href="../../post/%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F/" class="read-more-link">Read more...</a>
+    </div>
+  </div>
+</article>
+
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="../../post/appium/">使用 Appium 做测试</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2018-06-02 </span>
+      <div class="post-category">
+          <a href="../../categories/%E6%B5%8B%E8%AF%95/"> 测试 </a>
+          <a href="../../categories/python/"> Python </a>
+          </div>
+        <span class="more-meta"> 1487 words </span>
+        <span class="more-meta"> 3 mins read </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+      <blockquote>
+<p>本文使用 Windows7 64bit 操作系统。如果你的操作系统不是 64 位的，不可直接使用下文中提供的地址。但是文末给出了各个软件对应操的作系统下载链接，请根据自己的系统自行选择对应的下载，以免误伤自己，毕竟折腾很容易受伤。</p>
+</blockquote>
+    </div>
+    <div class="read-more">
+      <a href="../../post/appium/" class="read-more-link">Read more...</a>
     </div>
   </div>
 </article>
@@ -732,6 +738,20 @@
 <script type="text/javascript" src="../../js/main.min.4ae89da218555efa0e7093a20b92017d2e1202b66fff9fc2edf4cb8d44b44c6e.js"></script>
 
 
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQCM0BT4H5"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-PQCM0BT4H5');
+        }
+      </script>
 
 
 
