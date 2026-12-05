@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>多个 AI Agent 怎么共享记忆和写作风格？一份配置，处处生效 - devbins blog</title>
+  <meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+<meta name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+
+<meta name="author" content="" /><meta name="description" content=" Figure 1: 多个 AI Agent 共享记忆与规则的单一真源方案封面
+你有写作风格、有编码规范、有一堆「每次都要重讲一遍」的约定。 现在你有 CodeBuddy、有 Codex、有 Antigravity，也许还有 Claude Code。 难道每个都要配一遍？改一次还要改好几个地方？ 这篇文章给你一个答案： 一份文件，所有 Agent 自动读取，改一处全部更新。
+" /><meta name="keywords" content="devbins, Emacs, ArchLinux" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.171.0 with theme even" />
+
+
+<link rel="canonical" href="http://devbins.github.io/post/%E5%A4%9Aagent%E5%85%B1%E4%BA%AB%E8%AE%B0%E5%BF%86%E4%B8%8E%E8%A7%84%E5%88%99/" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+<link rel="manifest" href="../../manifest.json">
+<link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+<link href="../../sass/main.min.2affc4eeb082c85c753a996c155d83ad5d0f1b638993a18a46fbc26e5100a318.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
+
+
+<meta property="og:url" content="http://devbins.github.io/post/%E5%A4%9Aagent%E5%85%B1%E4%BA%AB%E8%AE%B0%E5%BF%86%E4%B8%8E%E8%A7%84%E5%88%99/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="多个 AI Agent 怎么共享记忆和写作风格？一份配置，处处生效">
+	<meta property="og:description" content="Figure 1: 多个 AI Agent 共享记忆与规则的单一真源方案封面
+你有写作风格、有编码规范、有一堆「每次都要重讲一遍」的约定。 现在你有 CodeBuddy、有 Codex、有 Antigravity，也许还有 Claude Code。 难道每个都要配一遍？改一次还要改好几个地方？ 这篇文章给你一个答案： 一份文件，所有 Agent 自动读取，改一处全部更新。">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-05T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-05T00:00:00+00:00">
+		<meta property="article:tag" content="Agent">
+
+	<meta itemprop="name" content="多个 AI Agent 怎么共享记忆和写作风格？一份配置，处处生效">
+	<meta itemprop="description" content="Figure 1: 多个 AI Agent 共享记忆与规则的单一真源方案封面
+你有写作风格、有编码规范、有一堆「每次都要重讲一遍」的约定。 现在你有 CodeBuddy、有 Codex、有 Antigravity，也许还有 Claude Code。 难道每个都要配一遍？改一次还要改好几个地方？ 这篇文章给你一个答案： 一份文件，所有 Agent 自动读取，改一处全部更新。">
+	<meta itemprop="datePublished" content="2026-12-05T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-05T00:00:00+00:00">
+	<meta itemprop="wordCount" content="3488">
+	<meta itemprop="keywords" content="Agent">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="多个 AI Agent 怎么共享记忆和写作风格？一份配置，处处生效">
+	<meta name="twitter:description" content="Figure 1: 多个 AI Agent 共享记忆与规则的单一真源方案封面
+你有写作风格、有编码规范、有一堆「每次都要重讲一遍」的约定。 现在你有 CodeBuddy、有 Codex、有 Antigravity，也许还有 Claude Code。 难道每个都要配一遍？改一次还要改好几个地方？ 这篇文章给你一个答案： 一份文件，所有 Agent 自动读取，改一处全部更新。">
+ <meta property="og:url" content="http://devbins.github.io/post/%E5%A4%9Aagent%E5%85%B1%E4%BA%AB%E8%AE%B0%E5%BF%86%E4%B8%8E%E8%A7%84%E5%88%99/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="多个 AI Agent 怎么共享记忆和写作风格？一份配置，处处生效">
+	<meta property="og:description" content="Figure 1: 多个 AI Agent 共享记忆与规则的单一真源方案封面
+你有写作风格、有编码规范、有一堆「每次都要重讲一遍」的约定。 现在你有 CodeBuddy、有 Codex、有 Antigravity，也许还有 Claude Code。 难道每个都要配一遍？改一次还要改好几个地方？ 这篇文章给你一个答案： 一份文件，所有 Agent 自动读取，改一处全部更新。">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-05T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-05T00:00:00+00:00">
+		<meta property="article:tag" content="Agent">
+
+	<meta itemprop="name" content="多个 AI Agent 怎么共享记忆和写作风格？一份配置，处处生效">
+	<meta itemprop="description" content="Figure 1: 多个 AI Agent 共享记忆与规则的单一真源方案封面
+你有写作风格、有编码规范、有一堆「每次都要重讲一遍」的约定。 现在你有 CodeBuddy、有 Codex、有 Antigravity，也许还有 Claude Code。 难道每个都要配一遍？改一次还要改好几个地方？ 这篇文章给你一个答案： 一份文件，所有 Agent 自动读取，改一处全部更新。">
+	<meta itemprop="datePublished" content="2026-12-05T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-05T00:00:00+00:00">
+	<meta itemprop="wordCount" content="3488">
+	<meta itemprop="keywords" content="Agent">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="多个 AI Agent 怎么共享记忆和写作风格？一份配置，处处生效">
+	<meta name="twitter:description" content="Figure 1: 多个 AI Agent 共享记忆与规则的单一真源方案封面
+你有写作风格、有编码规范、有一堆「每次都要重讲一遍」的约定。 现在你有 CodeBuddy、有 Codex、有 Antigravity，也许还有 Claude Code。 难道每个都要配一遍？改一次还要改好几个地方？ 这篇文章给你一个答案： 一份文件，所有 Agent 自动读取，改一处全部更新。">
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+</head>
+<body>
+  <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="../../" class="logo">devbins</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <a href="../../">
+        <li class="mobile-menu-item">Home</li>
+      </a><a href="../../post/">
+        <li class="mobile-menu-item">Archives</li>
+      </a><a href="../../tags/">
+        <li class="mobile-menu-item">Tags</li>
+      </a><a href="../../categories/">
+        <li class="mobile-menu-item">Categories</li>
+      </a><a href="../../about/">
+        <li class="mobile-menu-item">About</li>
+      </a>
+  </ul>
+
+  
+
+
+</nav>
+
+  <div class="container" id="mobile-panel">
+    <header id="header" class="header">
+        <div class="logo-wrapper">
+  <a href="../../" class="logo">devbins</a>
+</div>
+
+
+
+
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    <li class="menu-item">
+        <a class="menu-item-link" href="../../">Home</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../post/">Archives</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../tags/">Tags</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../categories/">Categories</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../about/">About</a>
+      </li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main id="main" class="main">
+      <div class="content-wrapper">
+        <div id="content" class="content">
+          <article class="post">
+    
+    <header class="post-header">
+      <h1 class="post-title">多个 AI Agent 怎么共享记忆和写作风格？一份配置，处处生效</h1>
+
+      <div class="post-meta">
+        <span class="post-time"> 2026-12-05 </span>
+        <div class="post-category">
+            <a href="../../categories/ai/"> AI </a>
+            </div>
+          <span class="more-meta"> 3488 words </span>
+          <span class="more-meta"> 7 mins read </span>
+        
+      </div>
+    </header>
+
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#一-问题-每个-agent-都要重讲一遍">一、问题：每个 Agent 都要重讲一遍</a></li>
+    <li><a href="#二-先分清-能共享的只有-指令文本">二、先分清：能共享的只有「指令文本」</a></li>
+    <li><a href="#三-关键-agents-dot-md">三、关键：AGENTS.md</a></li>
+    <li><a href="#四-在单一工具内-用全局目录">四、在单一工具内：用全局目录</a>
+      <ul>
+        <li><a href="#codebuddy-用全局配置目录">CodeBuddy：用全局配置目录</a></li>
+        <li><a href="#google-antigravity-累加式层级规则与声明式复用">Google Antigravity：累加式层级规则与声明式复用</a></li>
+      </ul>
+    </li>
+    <li><a href="#五-跨工具-一份真源-plus-软链接搭桥">五、跨工具：一份真源 + 软链接搭桥</a>
+      <ul>
+        <li><a href="#第一步-写唯一真源">第一步：写唯一真源</a></li>
+        <li><a href="#第二步-全局层搭桥">第二步：全局层搭桥</a></li>
+        <li><a href="#第三步-项目层搭桥">第三步：项目层搭桥</a></li>
+        <li><a href="#第四步-提交软链接到-git">第四步：提交软链接到 Git</a></li>
+      </ul>
+    </li>
+    <li><a href="#六-几个必须知道的坑">六、几个必须知道的坑</a></li>
+    <li><a href="#七-验证是否生效">七、验证是否生效</a></li>
+    <li><a href="#八-总结">八、总结</a></li>
+    <li><a href="#参考">参考</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+    <div class="post-content">
+      <figure><img src="../../images/multi-agent-shared-rules/cover.png"
+			alt="Figure 1: 多个 AI Agent 共享记忆与规则的单一真源方案封面"><figcaption>
+			<p><span class="figure-number">Figure 1: </span>多个 AI Agent 共享记忆与规则的单一真源方案封面</p>
+		</figcaption>
+</figure>
+
+<blockquote>
+<p>你有写作风格、有编码规范、有一堆「每次都要重讲一遍」的约定。
+现在你有 CodeBuddy、有 Codex、有 Antigravity，也许还有 Claude Code。
+难道每个都要配一遍？改一次还要改好几个地方？
+这篇文章给你一个答案： <strong>一份文件，所有 Agent 自动读取，改一处全部更新。</strong></p>
+</blockquote>
+<h2 id="一-问题-每个-agent-都要重讲一遍">一、问题：每个 Agent 都要重讲一遍</h2>
+<p>用 AI 编码 Agent 久了，你一定遇到过这种痛苦：</p>
+<ul>
+<li>写作风格（短句、不用 emoji、语气克制）要在每个工具里重新说一遍；</li>
+<li>项目规范、测试命令、审批边界，换一个 Agent 就得重配；</li>
+<li>好不容易统一了，过段时间要改，还得记得改好几个地方——漏一个就出不一致。</li>
+</ul>
+<p>本质问题是： <strong>配置散落在各个工具的私有目录里，没有单一源头。</strong></p>
+<p>解决思路只有一条： <strong>把共享内容抽成一份「唯一真源」，再让每个工具指向它。</strong></p>
+<figure><img src="../../images/multi-agent-shared-rules/01-single-source-overview.png"
+			alt="Figure 2: 从多工具配置分散到单一真源的对比"><figcaption>
+			<p><span class="figure-number">Figure 2: </span>从多工具配置分散到单一真源的对比</p>
+		</figcaption>
+</figure>
+
+<h2 id="二-先分清-能共享的只有-指令文本">二、先分清：能共享的只有「指令文本」</h2>
+<p>这是最重要的一点，先说清楚能省很多弯路：</p>
+<table>
+	<thead>
+			<tr>
+					<th>能共享</th>
+					<th>不能共享</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>纯 Markdown 指令（风格、规范、约定）</td>
+					<td>各工具的 Auto Memory（本地私有）</td>
+			</tr>
+			<tr>
+					<td><code>AGENTS.md</code> 文本</td>
+					<td>各工具私有子代理格式与交互配置</td>
+			</tr>
+			<tr>
+					<td>软链接指向同一份文件</td>
+					<td>各工具的会话历史、运行状态</td>
+			</tr>
+	</tbody>
+</table>
+<p>所以跨所有 Agent 最通用的共享载体，就是一份 <strong>纯 Markdown 文件</strong> 。在支持开放 Skill 格式的工具（例如 Antigravity 与支持 <code>SKILL.md</code> 的工具）之间，模块化技能目录还可以借助清单配置进一步复用；但各工具的 Auto Memory、会话历史与运行状态依然各自独立。</p>
+<h2 id="三-关键-agents-dot-md">三、关键：AGENTS.md</h2>
+<p><code>AGENTS.md</code> 是一个开放的 Agent 指令格式，最初由 OpenAI Codex、Cursor、Google Jules 等共同推动，现在由 Linux Foundation 下的 Agentic AI Foundation 托管，已有 6 万多个开源项目在用。</p>
+<p>它的定位很简单： <strong>给 AI Agent 看的 README</strong> 。没有必填字段，就是普通 Markdown。</p>
+<p>支持它的工具包括：Codex、Cursor、GitHub Copilot、Windsurf、Google Antigravity（CLI / IDE / 2.0 桌面端）、Gemini CLI、Aider、Zed、Devin，以及我们的 CodeBuddy。</p>
+<blockquote>
+<p>一句话： <strong>它是目前跨 Agent 共享指令的最大公约数。</strong></p>
+</blockquote>
+<figure><img src="../../images/multi-agent-shared-rules/02-agents-md-boundary.png"
+			alt="Figure 3: 跨工具可共享的纯文本指令层与本地私有运行态边界"><figcaption>
+			<p><span class="figure-number">Figure 3: </span>跨工具可共享的纯文本指令层与本地私有运行态边界</p>
+		</figcaption>
+</figure>
+
+<h2 id="四-在单一工具内-用全局目录">四、在单一工具内：用全局目录</h2>
+<h3 id="codebuddy-用全局配置目录">CodeBuddy：用全局配置目录</h3>
+<p>先说最简单的场景——只在 CodeBuddy 里用。</p>
+<p>CodeBuddy 有一个全局目录 <code>~/.codebuddy/</code> ，里面的配置对 <strong>所有项目、所有子代理生效</strong> ：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>~/.codebuddy/
+</span></span><span style="display:flex;"><span>├── CODEBUDDY.md      # 用户级记忆，所有项目生效
+</span></span><span style="display:flex;"><span>├── rules/*.md        # 用户级规则，递归加载
+</span></span><span style="display:flex;"><span>├── agents/           # 用户级子代理
+</span></span><span style="display:flex;"><span>└── skills/           # 用户级技能
+</span></span></code></pre></div><p>把写作风格写进 <code>~/.codebuddy/rules/writing-style.md</code> ：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-markdown" data-lang="markdown"><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span><span style="color:#f92672">alwaysApply</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span># 写作风格
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">-</span> 用短句，避免长段落
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">-</span> 不用 emoji
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">-</span> ...
+</span></span></code></pre></div><p>改这一个文件，所有项目、所有子代理都更新。这就是「单一源头」的雏形。</p>
+<p>但问题来了： <strong>Codex 不读</strong> <code>~/.codebuddy/</code> 。*</p>
+<h3 id="google-antigravity-累加式层级规则与声明式复用">Google Antigravity：累加式层级规则与声明式复用</h3>
+<p>Google Antigravity（包括终端 <code>agy</code> CLI、Antigravity IDE 以及 Antigravity 2.0 桌面端）共用同一套定制系统。它的规则发现机制不是简单的「后覆盖前」，而是 <strong>累加式层级加载</strong> ：</p>
+<ul>
+<li><strong>全局规则</strong> （对本机所有项目生效）：
+<ul>
+<li>独立全局文件（无需 frontmatter，每轮对话始终生效）： <code>~/.gemini/AGENTS.md</code> 、 <code>~/.gemini/GEMINI.md</code> 、 <code>~/.gemini/config/AGENTS.md</code> 、 <code>~/.gemini/config/GEMINI.md</code></li>
+<li>模块化全局规则（需在 YAML frontmatter 中指定触发器）： <code>~/.gemini/config/rules/*.md</code></li>
+</ul>
+</li>
+<li><strong>工作区与项目规则</strong> （适合随 Git 在团队内共享）：
+<ul>
+<li>目录级文件： <code>AGENTS.md</code> 或 <code>GEMINI.md</code> （系统会从当前工作目录向上遍历到仓库根目录，沿途目录全部加载）</li>
+<li>项目定制目录： <code>.agents/AGENTS.md</code> 、 <code>.agents/GEMINI.md</code> 、 <code>.agents/rules/*.md</code> （同时也兼容 <code>.agent/</code> 、 <code>_agents/</code> 、 <code>_agent/</code> ）</li>
+</ul>
+</li>
+</ul>
+<p>典型的全局与项目目录布局如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>~/.gemini/
+</span></span><span style="display:flex;"><span>├── AGENTS.md                 # 全局独立规则（始终生效）
+</span></span><span style="display:flex;"><span>├── GEMINI.md                 # 全局独立规则（始终生效，与 Gemini CLI 通用）
+</span></span><span style="display:flex;"><span>└── config/
+</span></span><span style="display:flex;"><span>├── AGENTS.md / GEMINI.md # 全局配置目录下的独立规则
+</span></span><span style="display:flex;"><span>├── rules/*.md            # 模块化全局规则（支持触发器）
+</span></span><span style="display:flex;"><span>├── skills/&lt;name&gt;/        # 全局技能（SKILL.md）
+</span></span><span style="display:flex;"><span>├── skills.json           # 全局声明式技能清单
+</span></span><span style="display:flex;"><span>└── plugins.json          # 全局声明式插件清单
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>&lt;repo&gt;/
+</span></span><span style="display:flex;"><span>├── AGENTS.md                 # 仓库级共享规则（原生支持）
+</span></span><span style="display:flex;"><span>└── .agents/
+</span></span><span style="display:flex;"><span>├── rules/*.md            # 项目模块化规则
+</span></span><span style="display:flex;"><span>├── skills/&lt;name&gt;/        # 项目技能（SKILL.md）
+</span></span><span style="display:flex;"><span>├── skills.json           # 声明式技能共享配置
+</span></span><span style="display:flex;"><span>└── plugins.json          # 声明式插件共享配置
+</span></span></code></pre></div><p>放在 <code>rules/*.md</code> 里的模块化规则，通过 YAML frontmatter 控制加载时机，共有四种触发模式：</p>
+<ul>
+<li><code>always_on</code> ：每轮对话无条件注入上下文（独立的 <code>AGENTS.md</code> 与 <code>GEMINI.md</code> 默认即此模式）。</li>
+<li><code>glob</code> ：当 Agent 读写命中指定路径模式的文件时自动激活（例如 <code>globs: &quot;*.ts, src/components/*&quot;</code> ）。</li>
+<li><code>model_decision</code> ：渐进式披露，默认只注入 <code>description</code> ，由模型根据当前任务决定是否读取全文。</li>
+<li><code>manual</code> ：平时休眠，仅当你在对话中使用 <code>@</code> 显式提及时才加载。</li>
+</ul>
+<p>例如，在项目里写一份只针对全局写作风格的模块化规则 <code>.agents/rules/writing-style.md</code> ：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-markdown" data-lang="markdown"><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span><span style="color:#f92672">trigger</span>: <span style="color:#ae81ff">always_on</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">description</span>: <span style="color:#ae81ff">统一的中文技术文章写作风格约束</span>
+</span></span><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span># 写作风格
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">-</span> 用短句，避免长段落
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">-</span> 不用 emoji
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">-</span> 语气克制、直接
+</span></span></code></pre></div><p>除了软链接之外，Antigravity 还原生支持 <strong>声明式 JSON 共享</strong> （ <code>skills.json</code> 和 <code>plugins.json</code> ）。把清单放在 <code>~/.gemini/config/</code> （全局）或 <code>.agents/</code> （项目）下，就可以通过 <code>entries</code> 、 <code>inherits</code> 、 <code>include_only</code> 和 <code>exclude</code> 字段直接引用团队公共目录或外部配置，不用四处手动维护软链接：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&#34;inherits&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;path&#34;</span>: <span style="color:#e6db74">&#34;~/shared-prompts/skills.json&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;exclude&#34;</span>: [<span style="color:#e6db74">&#34;deprecated-skill&#34;</span>]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;entries&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;path&#34;</span>: <span style="color:#e6db74">&#34;tools/agents/skills&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ]
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>当多个位置出现同名定制（例如同名 Skill）时，Antigravity 的加载优先级从高到低依次为：</p>
+<ol>
+<li>工作区层级目录（从当前工作目录向上至仓库根）</li>
+<li>工作区声明配置（ <code>.agents/skills.json</code> 或 <code>.agents/plugins.json</code> ）</li>
+<li>全局发现目录（ <code>~/.gemini/config/</code> ）</li>
+<li>应用内置定制</li>
+<li>全局声明配置</li>
+</ol>
+<figure><img src="../../images/multi-agent-shared-rules/03-antigravity-layered-rules.png"
+			alt="Figure 4: Google Antigravity 累加式规则层级与四种触发模式"><figcaption>
+			<p><span class="figure-number">Figure 4: </span>Google Antigravity 累加式规则层级与四种触发模式</p>
+		</figcaption>
+</figure>
+
+<h2 id="五-跨工具-一份真源-plus-软链接搭桥">五、跨工具：一份真源 + 软链接搭桥</h2>
+<p>各工具的「入口文件」不同：</p>
+<table>
+	<thead>
+			<tr>
+					<th>工具</th>
+					<th>全局入口</th>
+					<th>项目入口</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Codex</td>
+					<td><code>~/.codex/AGENTS.md</code></td>
+					<td>仓库根 <code>AGENTS.md</code></td>
+			</tr>
+			<tr>
+					<td>CodeBuddy</td>
+					<td><code>~/.codebuddy/CODEBUDDY.md</code></td>
+					<td><code>./CODEBUDDY.md</code></td>
+			</tr>
+			<tr>
+					<td>Claude Code</td>
+					<td><code>~/.claude/CLAUDE.md</code></td>
+					<td><code>./CLAUDE.md</code> （写 <code>@AGENTS.md</code> 导入）</td>
+			</tr>
+			<tr>
+					<td>Google Antigravity</td>
+					<td><code>~/.gemini/AGENTS.md</code> 或 <code>~/.gemini/GEMINI.md</code> （模块化用 <code>~/.gemini/config/rules/*.md</code> ）</td>
+					<td>仓库根 <code>AGENTS.md</code> / <code>GEMINI.md</code> 或 <code>.agents/rules/*.md</code></td>
+			</tr>
+			<tr>
+					<td>Gemini CLI</td>
+					<td><code>~/.gemini/GEMINI.md</code></td>
+					<td><code>GEMINI.md</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>方案： <strong>把唯一真源放在一个固定位置，其余入口全部用软链接指过去。</strong></p>
+<h3 id="第一步-写唯一真源">第一步：写唯一真源</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p ~/prompts
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 把你的写作风格、编码规范写进 ~/prompts/AGENTS.md</span>
+</span></span></code></pre></div><h3 id="第二步-全局层搭桥">第二步：全局层搭桥</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ln -s ~/prompts/AGENTS.md ~/.codex/AGENTS.md
+</span></span><span style="display:flex;"><span>ln -s ~/prompts/AGENTS.md ~/.codebuddy/CODEBUDDY.md
+</span></span><span style="display:flex;"><span>ln -s ~/prompts/AGENTS.md ~/.claude/CLAUDE.md
+</span></span><span style="display:flex;"><span>ln -s ~/prompts/AGENTS.md ~/.gemini/AGENTS.md
+</span></span></code></pre></div><p>如果你同时使用 Gemini CLI，还可以把 <code>~/.gemini/GEMINI.md</code> 也软链到 <code>~/prompts/AGENTS.md</code> ，这样 Gemini CLI 和 Antigravity 都能读取到。不必担心 Antigravity 重复加载：它会按解析后的真实文件路径对规则自动去重，同一份真源每轮只会注入一次。</p>
+<h3 id="第三步-项目层搭桥">第三步：项目层搭桥</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ln -s ~/prompts/AGENTS.md ./AGENTS.md
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#39;@AGENTS.md&#39;</span> &gt; ./CLAUDE.md
+</span></span></code></pre></div><p>Codex、Cursor、Copilot 以及 <strong>Google Antigravity</strong> 都原生直接读取仓库根目录的 <code>AGENTS.md</code> ，无需为 Antigravity 额外建软链；如果项目还有只给 Antigravity 用的按文件触发规则或团队技能，再额外放到 <code>.agents/rules/*.md</code> 或通过 <code>.agents/skills.json</code> 声明即可。Claude Code 用 <code>@AGENTS.md</code> 无条件导入（跨版本、关遥测都稳）；CodeBuddy 项目里 <strong>别同时放内容不一致的</strong> <code>CODEBUDDY.md</code> ，否则它压过 <code>AGENTS.md</code> 。</p>
+<h3 id="第四步-提交软链接到-git">第四步：提交软链接到 Git</h3>
+<p>软链接只有几个字节，提交后团队 clone 就能自动生效：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git add AGENTS.md CLAUDE.md
+</span></span></code></pre></div><p>如果在 Antigravity 中还维护了团队共享的 <code>.agents/rules/</code> 或 <code>.agents/skills.json</code> ，也可以一并提交到 Git，队友拉取代码后会自动激活。</p>
+<p><strong>从此只改</strong> <code>~/prompts/AGENTS.md</code> <strong>一个文件，所有工具、所有项目、所有子代理同步更新。</strong></p>
+<figure><img src="../../images/multi-agent-shared-rules/04-cross-tool-symlink-map.png"
+			alt="Figure 5: 以一份真源为核心的全局层与项目层软链接搭桥总览"><figcaption>
+			<p><span class="figure-number">Figure 5: </span>以一份真源为核心的全局层与项目层软链接搭桥总览</p>
+		</figcaption>
+</figure>
+
+<h2 id="六-几个必须知道的坑">六、几个必须知道的坑</h2>
+<ol>
+<li><strong>Codex 的 override 抢占</strong> ： <code>AGENTS.override.md</code> 会覆盖 <code>AGENTS.md</code> ，别遗留这个文件。</li>
+<li><strong>Codex 有 32 KiB 上限</strong> ：合并内容默认超 32 KiB 会静默截断，可用 <code>project_doc_max_bytes</code> 调大，或拆到子目录。</li>
+<li><strong>Claude Code 的回退不靠谱</strong> ：某些版本、关闭遥测时自动回退会被静默跳过，用 <code>@AGENTS.md</code> 导入最稳。</li>
+<li><strong>子目录要逐个建软链</strong> ：Codex 会递归自动读；Claude Code 对子目录是按需加载，每个含 <code>AGENTS.md</code> 的子目录都要建 <code>CLAUDE.md</code> 软链。</li>
+<li><strong>Windows 软链需权限</strong> ：需要管理员/开发者模式且 <code>core.symlinks=true</code> ，团队场景优先用 <code>@import</code> 。</li>
+<li><strong>共享的是指令，不是记忆</strong> ：各工具的 auto memory 是本地独立存储，不会随文件传播。</li>
+<li><strong>Antigravity 的单文件上限与总预算</strong> ：单个规则文件（展开 <code>@[label](path)</code> 引用后）上限为 <strong>24 KB</strong> （24,000 字节），超出后会按行边界截断；全局规则与 <code>always_on</code> 规则共享 <strong>20,000 tokens</strong> 的规则预算，超出后会被自动降级为文件路径指针（由 Agent 按需读取），不再全文内联。大段流程规范建议拆为 <code>model_decision</code> 规则或 Skill。</li>
+<li><strong>Antigravity 只向上遍历，不向下扫描</strong> ：目录级规则仅从当前工作目录向上查到仓库根目录，不会自动扫描子目录里的 <code>AGENTS.md</code> 。如果子模块需要专属规范，建议放到 <code>.agents/rules/*.md</code> 并配合 <code>glob</code> 触发器，或直接在该子目录下启动会话。</li>
+<li><strong>Antigravity 全局与项目规则是累加注入且按路径去重</strong> ：全局规则与项目规则默认合并生效；如果软链指向同一份真源，系统会按解析后的真实路径自动去重，不会重复注入。但若全局与项目各自维护了两份内容冲突的独立文件，容易导致指令打架，需保持项目规则明确且精简。</li>
+</ol>
+<figure><img src="../../images/multi-agent-shared-rules/05-pitfalls-cheatsheet.png"
+			alt="Figure 6: 多 Agent 共享配置常见坑与关键限制速查"><figcaption>
+			<p><span class="figure-number">Figure 6: </span>多 Agent 共享配置常见坑与关键限制速查</p>
+		</figcaption>
+</figure>
+
+<h2 id="七-验证是否生效">七、验证是否生效</h2>
+<ul>
+<li>Codex：直接问「当前生效的指令来源是哪些」</li>
+<li>CodeBuddy / Claude Code：运行 <code>/memory</code> 看已加载的指令</li>
+<li>Antigravity CLI（ <code>agy</code> ）：直接询问「当前生效的规则文件有哪些」；输入 <code>/skills</code> 查看已加载的技能；输入 <code>/learn</code> 可将当前会话总结出的新约定沉淀为持久规则或技能</li>
+<li>Antigravity 2.0 桌面端：在左侧边栏打开 <strong>Skills &amp; Customizations</strong> 面板查看当前激活的 Rules、Skills、Plugins 与 MCP 配置，或在输入框键入 <code>@</code> 查看可引用的规则列表</li>
+</ul>
+<h2 id="八-总结">八、总结</h2>
+<p>回到最初的问题——「多个 Agent 怎么共享记忆和写作风格？」</p>
+<p>答案就三步：</p>
+<ol>
+<li><strong>抽出来</strong> ：把共享内容写成一份纯 Markdown 的 <code>AGENTS.md</code> ；</li>
+<li><strong>指过去</strong> ：每个工具的入口文件用软链接、 <code>@import</code> 或 Antigravity 的声明式清单指向它；</li>
+<li><strong>改一处</strong> ：以后只维护这一份文件。</li>
+</ol>
+<p>配置的尽头，是单一源头。</p>
+<blockquote>
+<p>如果这篇文章对你有帮助，欢迎点赞、在看、转发。你的每个 Agent，都值得一份统一的「灵魂」。</p>
+</blockquote>
+<h2 id="参考">参考</h2>
+<ul>
+<li><a href="https://antigravity.google/docs/rules">Google Antigravity Rules 官方文档</a></li>
+<li><a href="https://antigravity.google/docs/skills">Google Antigravity Skills 官方文档</a></li>
+</ul>
+    </div>
+
+    <div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">Author</span>
+    <span class="item-content"></span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">LastMod</span>
+    <span class="item-content">
+        2026-12-05
+        
+    </span>
+  </p>
+  
+  <p class="copyright-item">
+    <span class="item-title">License</span>
+    <span class="item-content"><a rel="license noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></span>
+  </p>
+</div>
+
+
+<footer class="post-footer">
+      <div class="post-tags">
+          <a href="../../tags/agent/">Agent</a>
+          </div>
+      <nav class="post-nav">
+        
+        <a class="next" href="../../post/%E5%B7%B4%E8%8F%B2%E7%89%B9%E7%95%99%E7%BB%99%E8%81%8C%E5%9C%BA%E4%BA%BA%E7%9A%84%E4%B8%80%E8%AF%BE/">
+            <span class="next-text nav-default">  巴菲特: 那个&#34;错过谷歌&#34;的老人，留给职场人最贵的一课
+  </span>
+            <span class="next-text nav-mobile">Next</span>
+            <i class="iconfont icon-right"></i>
+          </a>
+      </nav>
+    </footer>
+  </article>
+        </div>
+        <div id="gitalk-container"></div>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+      var gitalk = new Gitalk({
+        id: '2026-12-05 00:00:00 \u002b0000 UTC',
+        title: '多个 AI Agent 怎么共享记忆和写作风格？一份配置，处处生效',
+        clientID: '1234e4dd9e0ad49470be',
+        clientSecret: '9acb7351fca3dcca6d3cc50be8a1d2cf329f4163',
+        repo: 'devbins.github.io',
+        owner: 'devbins',
+        admin: ['devbins'],
+        body: decodeURI(location.href)
+      });
+      gitalk.render('gitalk-container');
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="https://github.com/gitalk/gitalk">comments powered by gitalk.</a></noscript>
+
+  
+
+  
+
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="social-links">
+      <a href="binshengh@gmail.com" class="iconfont icon-email" title="email"></a>
+      <a href="https://github.com/devbins" class="iconfont icon-github" title="github"></a>
+  
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io"
+      >Hugo</a
+    >
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme -
+    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even"
+      >Even</a
+    >
+  </span>
+
+  
+
+  <span class="copyright-year">
+    &copy;
+    2016 -
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span></span>
+  </span>
+</div>
+
+    </footer>
+
+    <div class="back-to-top" id="back-to-top">
+      <i class="iconfont icon-up"></i>
+    </div>
+  </div>
+  <script src="../../lib/highlight/highlight.pack.js?v=20171001"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+
+
+
+<script type="text/javascript" src="../../js/main.min.4ae89da218555efa0e7093a20b92017d2e1202b66fff9fc2edf4cb8d44b44c6e.js"></script>
+
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQCM0BT4H5"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-PQCM0BT4H5');
+        }
+      </script>
+
+
+
+
+
+
+</body>
+</html>
