@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>Mole 完全指南：常用命令和最佳实践 - devbins blog</title>
+  <meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+<meta name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+
+<meta name="author" content="" /><meta name="description" content=" Figure 1: 封面：鼹鼠、磁盘占用和堆积的缓存
+今天想在 Mac 上装 Qwen4 模型，下载到一半弹出磁盘空间不足。记录一下后面排查和清理的过程。
+打开「关于本机」，最扎眼的不是照片也不是视频，而是那个神秘的「系统数据」。点进去只有一句笼统说明，看不出到底是什么在占地方。
+" /><meta name="keywords" content="devbins, Emacs, ArchLinux" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.171.1 with theme even" />
+
+
+<link rel="canonical" href="http://devbins.github.io/post/mole-mac-clean/" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+<link rel="manifest" href="../../manifest.json">
+<link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+<link href="../../sass/main.min.2affc4eeb082c85c753a996c155d83ad5d0f1b638993a18a46fbc26e5100a318.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
+
+
+<meta property="og:url" content="http://devbins.github.io/post/mole-mac-clean/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="Mole 完全指南：常用命令和最佳实践">
+	<meta property="og:description" content="Figure 1: 封面：鼹鼠、磁盘占用和堆积的缓存
+今天想在 Mac 上装 Qwen4 模型，下载到一半弹出磁盘空间不足。记录一下后面排查和清理的过程。
+打开「关于本机」，最扎眼的不是照片也不是视频，而是那个神秘的「系统数据」。点进去只有一句笼统说明，看不出到底是什么在占地方。">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-07T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-07T00:00:00+00:00">
+
+	<meta itemprop="name" content="Mole 完全指南：常用命令和最佳实践">
+	<meta itemprop="description" content="Figure 1: 封面：鼹鼠、磁盘占用和堆积的缓存
+今天想在 Mac 上装 Qwen4 模型，下载到一半弹出磁盘空间不足。记录一下后面排查和清理的过程。
+打开「关于本机」，最扎眼的不是照片也不是视频，而是那个神秘的「系统数据」。点进去只有一句笼统说明，看不出到底是什么在占地方。">
+	<meta itemprop="datePublished" content="2026-12-07T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-07T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1360">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mole 完全指南：常用命令和最佳实践">
+	<meta name="twitter:description" content="Figure 1: 封面：鼹鼠、磁盘占用和堆积的缓存
+今天想在 Mac 上装 Qwen4 模型，下载到一半弹出磁盘空间不足。记录一下后面排查和清理的过程。
+打开「关于本机」，最扎眼的不是照片也不是视频，而是那个神秘的「系统数据」。点进去只有一句笼统说明，看不出到底是什么在占地方。">
+ <meta property="og:url" content="http://devbins.github.io/post/mole-mac-clean/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="Mole 完全指南：常用命令和最佳实践">
+	<meta property="og:description" content="Figure 1: 封面：鼹鼠、磁盘占用和堆积的缓存
+今天想在 Mac 上装 Qwen4 模型，下载到一半弹出磁盘空间不足。记录一下后面排查和清理的过程。
+打开「关于本机」，最扎眼的不是照片也不是视频，而是那个神秘的「系统数据」。点进去只有一句笼统说明，看不出到底是什么在占地方。">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-07T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-07T00:00:00+00:00">
+
+	<meta itemprop="name" content="Mole 完全指南：常用命令和最佳实践">
+	<meta itemprop="description" content="Figure 1: 封面：鼹鼠、磁盘占用和堆积的缓存
+今天想在 Mac 上装 Qwen4 模型，下载到一半弹出磁盘空间不足。记录一下后面排查和清理的过程。
+打开「关于本机」，最扎眼的不是照片也不是视频，而是那个神秘的「系统数据」。点进去只有一句笼统说明，看不出到底是什么在占地方。">
+	<meta itemprop="datePublished" content="2026-12-07T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-07T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1360">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mole 完全指南：常用命令和最佳实践">
+	<meta name="twitter:description" content="Figure 1: 封面：鼹鼠、磁盘占用和堆积的缓存
+今天想在 Mac 上装 Qwen4 模型，下载到一半弹出磁盘空间不足。记录一下后面排查和清理的过程。
+打开「关于本机」，最扎眼的不是照片也不是视频，而是那个神秘的「系统数据」。点进去只有一句笼统说明，看不出到底是什么在占地方。">
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+</head>
+<body>
+  <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="../../" class="logo">devbins</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <a href="../../">
+        <li class="mobile-menu-item">Home</li>
+      </a><a href="../../post/">
+        <li class="mobile-menu-item">Archives</li>
+      </a><a href="../../tags/">
+        <li class="mobile-menu-item">Tags</li>
+      </a><a href="../../categories/">
+        <li class="mobile-menu-item">Categories</li>
+      </a><a href="../../about/">
+        <li class="mobile-menu-item">About</li>
+      </a>
+  </ul>
+
+  
+
+
+</nav>
+
+  <div class="container" id="mobile-panel">
+    <header id="header" class="header">
+        <div class="logo-wrapper">
+  <a href="../../" class="logo">devbins</a>
+</div>
+
+
+
+
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    <li class="menu-item">
+        <a class="menu-item-link" href="../../">Home</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../post/">Archives</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../tags/">Tags</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../categories/">Categories</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../about/">About</a>
+      </li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main id="main" class="main">
+      <div class="content-wrapper">
+        <div id="content" class="content">
+          <article class="post">
+    
+    <header class="post-header">
+      <h1 class="post-title">Mole 完全指南：常用命令和最佳实践</h1>
+
+      <div class="post-meta">
+        <span class="post-time"> 2026-12-07 </span>
+        
+          <span class="more-meta"> 1360 words </span>
+          <span class="more-meta"> 3 mins read </span>
+        
+      </div>
+    </header>
+
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#安装">安装</a></li>
+    <li><a href="#常用命令">常用命令</a>
+      <ul>
+        <li><a href="#mo-analyze">mo analyze</a></li>
+        <li><a href="#mo-clean">mo clean</a></li>
+        <li><a href="#mo-purge">mo purge</a></li>
+        <li><a href="#mo-uninstall">mo uninstall</a></li>
+      </ul>
+    </li>
+    <li><a href="#最佳实践">最佳实践</a></li>
+    <li><a href="#写在最后">写在最后</a></li>
+    <li><a href="#参考">参考</a></li>
+    <li><a href="#速查表">速查表</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+    <div class="post-content">
+      <figure><img src="../../images/mole-mac-clean/cover-ai.png"
+			alt="Figure 1: 封面：鼹鼠、磁盘占用和堆积的缓存"><figcaption>
+			<p><span class="figure-number">Figure 1: </span>封面：鼹鼠、磁盘占用和堆积的缓存</p>
+		</figcaption>
+</figure>
+
+<p>今天想在 <code>Mac</code> 上装 <code>Qwen4</code> 模型，下载到一半弹出磁盘空间不足。记录一下后面排查和清理的过程。</p>
+<p>打开「关于本机」，最扎眼的不是照片也不是视频，而是那个神秘的「系统数据」。点进去只有一句笼统说明，看不出到底是什么在占地方。</p>
+<figure><img src="../../images/mole-mac-clean/storage-ai.png"
+			alt="Figure 2: 系统数据到底是什么在占地方"><figcaption>
+			<p><span class="figure-number">Figure 2: </span>系统数据到底是什么在占地方</p>
+		</figcaption>
+</figure>
+
+<p>在访达里翻了半天，只找到几个旧安装包和一堆看不懂名字的缓存目录。后来用 <code>Mole</code> 扫了一遍，十几个 <code>GB</code> 的缓存、日志、旧构建产物和工具残留被找了出来。里面还有 <code>Claude Code</code> 、 <code>Codex</code> 这些 <code>AI</code> 工具留下的会话和旧版本。清完之后，模型顺利装上了。</p>
+<p>这篇文章挑几条最常用的命令，说说怎么用才不会误删东西。</p>
+<h2 id="安装">安装</h2>
+<p><code>Mole</code> 有图形版和命令行版。图形版是 <code>Mac App</code> ，<del>19</del> 美元买断，要求 <code>macOS 14</code> 以上。命令行版免费开源，基于 <code>GPL-3.0</code> ， <code>macOS 12</code> 以上就能跑。本文只讲命令行版。</p>
+<p>终端里用 <code>Homebrew</code> 装，再用 <code>--version</code> 确认。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>brew install mole
+</span></span><span style="display:flex;"><span>mo --version
+</span></span></code></pre></div><p>如果 <code>Homebrew</code> 已经不支持你的系统版本，改用脚本安装，并装到用户目录。这样以后更新就不用输入管理员密码。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p <span style="color:#e6db74">&#34;</span>$HOME<span style="color:#e6db74">/.local/bin&#34;</span>
+</span></span><span style="display:flex;"><span>curl -fsSL https://raw.githubusercontent.com/tw93/mole/main/install.sh | bash -s -- --prefix <span style="color:#e6db74">&#34;</span>$HOME<span style="color:#e6db74">/.local/bin&#34;</span>
+</span></span><span style="display:flex;"><span>export PATH<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span>$HOME<span style="color:#e6db74">/.local/bin:</span>$PATH<span style="color:#e6db74">&#34;</span>
+</span></span></code></pre></div><p>记得把最后一行也写进 <code>~/.zshrc</code> ，新开的终端才找得到命令。</p>
+<figure><img src="../../images/mole-mac-clean/planets-ai.png"
+			alt="Figure 3: 五个模块对应五颗行星"><figcaption>
+			<p><span class="figure-number">Figure 3: </span>五个模块对应五颗行星</p>
+		</figcaption>
+</figure>
+
+<p><code>Mole</code> 的功能分成五块：清理、软件、优化、分析、状态。官网的说法是一个软件顶五个，对应以前要分开装的 <code>CleanMyMac</code> 、 <code>AppCleaner</code> 、 <code>DaisyDisk</code> 和 <code>iStat Menus</code> 。</p>
+<h2 id="常用命令">常用命令</h2>
+<p>不带参数敲 <code>mo</code> 会打开交互菜单，第一次上手可以先用它熟悉一遍。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mo
+</span></span></code></pre></div><p>其余命令都有对应子命令。下面挑四条最常用的，完整列表看文末速查表。</p>
+<h3 id="mo-analyze">mo analyze</h3>
+<p>找出空间大头。支持方向键和 <code>Vim</code> 的 <code>h/j/k/l</code> ，确认后移到废纸篓。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mo analyze
+</span></span><span style="display:flex;"><span>mo analyze /Volumes
+</span></span><span style="display:flex;"><span>mo analyze --json ~/Documents
+</span></span></code></pre></div><p>默认总览不含外置磁盘，要显式给路径。 <code>JSON</code> 里有 <code>scan_status</code> ，自动化时记得检查。</p>
+<h3 id="mo-clean">mo clean</h3>
+<p>清缓存、日志、开发产物和卸载残留。先预览，确认后再执行。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mo clean --dry-run
+</span></span><span style="display:flex;"><span>mo clean --dry-run --debug
+</span></span></code></pre></div><p>预览没问题就正式跑。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mo clean
+</span></span><span style="display:flex;"><span>mo clean --whitelist
+</span></span></code></pre></div><p>默认会清空 <code>~/.Trash</code> ，想保留就在白名单菜单里选中 <code>Trash</code> 。保护清单存在 <code>~/.config/mole/whitelist</code> 。这一命令是永久删除。</p>
+<h3 id="mo-purge">mo purge</h3>
+<p>按项目清理 <code>node_modules</code> 、 <code>target</code> 、 <code>dist</code> 等可重建产物。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mo purge --dry-run
+</span></span><span style="display:flex;"><span>mo purge
+</span></span></code></pre></div><p>默认扫 <code>~/Projects</code> 、 <code>~/GitHub</code> 、 <code>~/dev</code> ，可以用 <code>--paths</code> 改成自己的目录。<del>7</del> 天内有活动的产物默认不选中，含密钥对或嵌套 <code>Git</code> 仓库的目录会被保护。这也是永久删除。</p>
+<h3 id="mo-uninstall">mo uninstall</h3>
+<p>卸载 <code>App</code> 时连带清理可确认归属的残留，个人数据默认保留。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mo uninstall --dry-run
+</span></span><span style="display:flex;"><span>mo uninstall
+</span></span></code></pre></div><p>预览里按 <code>D</code> 可以逐项勾选数据路径。删除默认走废纸篓， <code>--permanent</code> 才跳过。 <code>shell</code> / <code>Hook</code> / <code>MCP</code> 配置里的引用只会列出文件名和行号。</p>
+<h2 id="最佳实践">最佳实践</h2>
+<ul>
+<li>删除类命令一律先 <code>--dry-run</code> ，必要时再加 <code>--debug</code> 。预览不花钱，误删很贵</li>
+<li>不要用 <code>sudo</code> 跑 <code>Mole</code> 。它需要权限时会自己请求，手动加反而绕过保护</li>
+<li>分清永久删除和进废纸篓。 <code>clean</code> 、 <code>purge</code> 、 <code>installer</code> 是永久删除， <code>uninstall</code> 、 <code>analyze</code> 、 <code>slim</code> 默认进废纸篓</li>
+<li>先分析再清理。用 <code>mo analyze</code> 找出大头，再决定用 <code>clean</code> 还是 <code>purge</code></li>
+<li>白名单是安全网。重要缓存加进 <code>mo clean --whitelist</code> ，维护任务用 <code>mo optimize --whitelist</code> 排除。白名单读不出来时这几个命令会直接停止，别删那个文件</li>
+<li>定期 <code>mo history</code> 留好回退证据，真出问题时能按记录找回来</li>
+<li>慢盘或云挂载才调超时。只有明确报某一步超时时才提高环境变量，比如 <code>MOLE_TIMEOUT_HINT_SCAN_SEC=60</code> ，别盲调</li>
+<li><code>optimize</code> 前关掉占用进程， <code>clean</code> 会自动跳过运行中 <code>App</code> 的缓存，别为了清干净退出所有工作</li>
+<li>给 <code>AI</code> 助手装官方 <code>skill</code> ，它会在清理前先跑 <code>--dry-run</code> ，卸载和管理员步骤留给人来做</li>
+<li><code>Mac App</code> 和 <code>CLI</code> 的安全原则相同，能力并不完全一样。图形版用 <code>brew upgrade --cask mole-app</code> 更新，命令行版用 <code>mo update</code></li>
+</ul>
+<h2 id="写在最后">写在最后</h2>
+<p><code>Mole</code> 的定位不是一键暴力清理，而是把决定权交给你，同时替你兜底：保守的默认勾选、逐项预览、白名单保护、本机处理不上云。</p>
+<p>清完那天 <code>Qwen4</code> 顺利装上了。这类工具用得多了会发现，克制比猛更好。希望对你有帮助。</p>
+<h2 id="参考">参考</h2>
+<ul>
+<li><a href="https://mole.fit">Mole 官网</a></li>
+<li><a href="https://mole.fit/docs">Mole 功能文档</a></li>
+<li><a href="https://github.com/tw93/Mole">Mole GitHub 仓库</a></li>
+</ul>
+<h2 id="速查表">速查表</h2>
+<figure><img src="../../images/mole-mac-clean/cheatsheet.png"
+			alt="Figure 4: Mole 命令速查表"><figcaption>
+			<p><span class="figure-number">Figure 4: </span>Mole 命令速查表</p>
+		</figcaption>
+</figure>
+    </div>
+
+    <div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">Author</span>
+    <span class="item-content"></span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">LastMod</span>
+    <span class="item-content">
+        2026-12-07
+        
+    </span>
+  </p>
+  
+  <p class="copyright-item">
+    <span class="item-title">License</span>
+    <span class="item-content"><a rel="license noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></span>
+  </p>
+</div>
+
+
+<footer class="post-footer">
+      
+      <nav class="post-nav">
+        
+        <a class="next" href="../../post/antigravity-vs-gemini-quota/">
+            <span class="next-text nav-default">Antigravity 额度用完别急：Gemini App 还有一份</span>
+            <span class="next-text nav-mobile">Next</span>
+            <i class="iconfont icon-right"></i>
+          </a>
+      </nav>
+    </footer>
+  </article>
+        </div>
+        <div id="gitalk-container"></div>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+      var gitalk = new Gitalk({
+        id: '2026-12-07 00:00:00 \u002b0000 UTC',
+        title: 'Mole 完全指南：常用命令和最佳实践',
+        clientID: '1234e4dd9e0ad49470be',
+        clientSecret: '9acb7351fca3dcca6d3cc50be8a1d2cf329f4163',
+        repo: 'devbins.github.io',
+        owner: 'devbins',
+        admin: ['devbins'],
+        body: decodeURI(location.href)
+      });
+      gitalk.render('gitalk-container');
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="https://github.com/gitalk/gitalk">comments powered by gitalk.</a></noscript>
+
+  
+
+  
+
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="social-links">
+      <a href="binshengh@gmail.com" class="iconfont icon-email" title="email"></a>
+      <a href="https://github.com/devbins" class="iconfont icon-github" title="github"></a>
+  
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io"
+      >Hugo</a
+    >
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme -
+    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even"
+      >Even</a
+    >
+  </span>
+
+  
+
+  <span class="copyright-year">
+    &copy;
+    2016 -
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span></span>
+  </span>
+</div>
+
+    </footer>
+
+    <div class="back-to-top" id="back-to-top">
+      <i class="iconfont icon-up"></i>
+    </div>
+  </div>
+  <script src="../../lib/highlight/highlight.pack.js?v=20171001"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+
+
+
+<script type="text/javascript" src="../../js/main.min.4ae89da218555efa0e7093a20b92017d2e1202b66fff9fc2edf4cb8d44b44c6e.js"></script>
+
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQCM0BT4H5"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-PQCM0BT4H5');
+        }
+      </script>
+
+
+
+
+
+
+</body>
+</html>
