@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>给 Antigravity CLI 装一块“仪表盘”：额度、模式一眼看清 - devbins blog</title>
+  <meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+<meta name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+
+<meta name="author" content="" /><meta name="description" content=" Figure 1: 文章封面
+在命令行里用 Google Antigravity CLI（ agy ）写代码时，最怕两件事：一是写到一半突然额度用完了，事前完全不知道 5 小时和 7 天额度还剩多少、还要等多久才刷新；二是聊得太投入，忘了自己现在用的是哪个模型、处于什么模式，或者对话容量是不是快满了。
+" /><meta name="keywords" content="devbins, Emacs, ArchLinux" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.171.1 with theme even" />
+
+
+<link rel="canonical" href="http://devbins.github.io/post/agy-statusline/" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+<link rel="manifest" href="../../manifest.json">
+<link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+<link href="../../sass/main.min.2affc4eeb082c85c753a996c155d83ad5d0f1b638993a18a46fbc26e5100a318.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
+
+
+<meta property="og:url" content="http://devbins.github.io/post/agy-statusline/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="给 Antigravity CLI 装一块“仪表盘”：额度、模式一眼看清">
+	<meta property="og:description" content="Figure 1: 文章封面
+在命令行里用 Google Antigravity CLI（ agy ）写代码时，最怕两件事：一是写到一半突然额度用完了，事前完全不知道 5 小时和 7 天额度还剩多少、还要等多久才刷新；二是聊得太投入，忘了自己现在用的是哪个模型、处于什么模式，或者对话容量是不是快满了。">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-08T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-08T00:00:00+00:00">
+
+	<meta itemprop="name" content="给 Antigravity CLI 装一块“仪表盘”：额度、模式一眼看清">
+	<meta itemprop="description" content="Figure 1: 文章封面
+在命令行里用 Google Antigravity CLI（ agy ）写代码时，最怕两件事：一是写到一半突然额度用完了，事前完全不知道 5 小时和 7 天额度还剩多少、还要等多久才刷新；二是聊得太投入，忘了自己现在用的是哪个模型、处于什么模式，或者对话容量是不是快满了。">
+	<meta itemprop="datePublished" content="2026-12-08T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-08T00:00:00+00:00">
+	<meta itemprop="wordCount" content="898">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="给 Antigravity CLI 装一块“仪表盘”：额度、模式一眼看清">
+	<meta name="twitter:description" content="Figure 1: 文章封面
+在命令行里用 Google Antigravity CLI（ agy ）写代码时，最怕两件事：一是写到一半突然额度用完了，事前完全不知道 5 小时和 7 天额度还剩多少、还要等多久才刷新；二是聊得太投入，忘了自己现在用的是哪个模型、处于什么模式，或者对话容量是不是快满了。">
+ <meta property="og:url" content="http://devbins.github.io/post/agy-statusline/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="给 Antigravity CLI 装一块“仪表盘”：额度、模式一眼看清">
+	<meta property="og:description" content="Figure 1: 文章封面
+在命令行里用 Google Antigravity CLI（ agy ）写代码时，最怕两件事：一是写到一半突然额度用完了，事前完全不知道 5 小时和 7 天额度还剩多少、还要等多久才刷新；二是聊得太投入，忘了自己现在用的是哪个模型、处于什么模式，或者对话容量是不是快满了。">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-08T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-08T00:00:00+00:00">
+
+	<meta itemprop="name" content="给 Antigravity CLI 装一块“仪表盘”：额度、模式一眼看清">
+	<meta itemprop="description" content="Figure 1: 文章封面
+在命令行里用 Google Antigravity CLI（ agy ）写代码时，最怕两件事：一是写到一半突然额度用完了，事前完全不知道 5 小时和 7 天额度还剩多少、还要等多久才刷新；二是聊得太投入，忘了自己现在用的是哪个模型、处于什么模式，或者对话容量是不是快满了。">
+	<meta itemprop="datePublished" content="2026-12-08T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-08T00:00:00+00:00">
+	<meta itemprop="wordCount" content="898">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="给 Antigravity CLI 装一块“仪表盘”：额度、模式一眼看清">
+	<meta name="twitter:description" content="Figure 1: 文章封面
+在命令行里用 Google Antigravity CLI（ agy ）写代码时，最怕两件事：一是写到一半突然额度用完了，事前完全不知道 5 小时和 7 天额度还剩多少、还要等多久才刷新；二是聊得太投入，忘了自己现在用的是哪个模型、处于什么模式，或者对话容量是不是快满了。">
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+</head>
+<body>
+  <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="../../" class="logo">devbins</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <a href="../../">
+        <li class="mobile-menu-item">Home</li>
+      </a><a href="../../post/">
+        <li class="mobile-menu-item">Archives</li>
+      </a><a href="../../tags/">
+        <li class="mobile-menu-item">Tags</li>
+      </a><a href="../../categories/">
+        <li class="mobile-menu-item">Categories</li>
+      </a><a href="../../about/">
+        <li class="mobile-menu-item">About</li>
+      </a>
+  </ul>
+
+  
+
+
+</nav>
+
+  <div class="container" id="mobile-panel">
+    <header id="header" class="header">
+        <div class="logo-wrapper">
+  <a href="../../" class="logo">devbins</a>
+</div>
+
+
+
+
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    <li class="menu-item">
+        <a class="menu-item-link" href="../../">Home</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../post/">Archives</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../tags/">Tags</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../categories/">Categories</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../about/">About</a>
+      </li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main id="main" class="main">
+      <div class="content-wrapper">
+        <div id="content" class="content">
+          <article class="post">
+    
+    <header class="post-header">
+      <h1 class="post-title">给 Antigravity CLI 装一块“仪表盘”：额度、模式一眼看清</h1>
+
+      <div class="post-meta">
+        <span class="post-time"> 2026-12-08 </span>
+        
+          <span class="more-meta"> 898 words </span>
+          <span class="more-meta"> 2 mins read </span>
+        
+      </div>
+    </header>
+
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#它能帮你看清什么">它能帮你看清什么？</a></li>
+    <li><a href="#怎么安装-两步搞定">怎么安装？两步搞定</a></li>
+    <li><a href="#小巧又顺手">小巧又顺手</a></li>
+    <li><a href="#项目地址">项目地址</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+    <div class="post-content">
+      <figure><img src="../../images/agy-statusline/cover.png"
+			alt="Figure 1: 文章封面"><figcaption>
+			<p><span class="figure-number">Figure 1: </span>文章封面</p>
+		</figcaption>
+</figure>
+
+<p>在命令行里用 Google Antigravity CLI（ <code>agy</code> ）写代码时，最怕两件事：一是写到一半突然额度用完了，事前完全不知道 5 小时和 7 天额度还剩多少、还要等多久才刷新；二是聊得太投入，忘了自己现在用的是哪个模型、处于什么模式，或者对话容量是不是快满了。</p>
+<p>为了让这些常用信息一直留在眼前，我做了一个小工具兼插件： <strong>agy-statusline</strong> 。它就像给 <code>agy</code> 底部装了一块双行小仪表盘，一眼就能看清当前状态和剩余额度。</p>
+<figure><img src="../../images/agy-statusline/banner.png"
+			alt="Figure 2: agy-statusline 终端状态栏效果展示"><figcaption>
+			<p><span class="figure-number">Figure 2: </span>agy-statusline 终端状态栏效果展示</p>
+		</figcaption>
+</figure>
+
+<h2 id="它能帮你看清什么">它能帮你看清什么？</h2>
+<ul>
+<li><strong>第一行看当前状态</strong> ：显示你所在的文件夹、Git 分支和未提交改动提醒（ <code>*</code> ）、正在用的模型、对话上下文占用百分比（快满时会自动变黄、变红提醒），以及当前执行模式（比如自动模式 <code>Auto Mode</code> 、规划模式 <code>Plan Mode</code> 、允许修改 <code>Accept Edits</code> 等）。</li>
+<li><strong>第二行看剩余额度</strong> ：用彩色进度条直观展示 5 小时和 7 天还剩多少额度，并在旁边标出距离下一次重置的倒计时（比如 <code>3h24m</code> 、 <code>5d12h</code> ），余量充足是绿色，偏少变黄，快见底变红。</li>
+<li><strong>自动跟着模型切换额度</strong> ：用 Gemini 模型时显示 Gemini 额度；切到 Claude 或 GPT 等第三方模型，会自动换成第三方额度，完全不用手动改配置。</li>
+<li><strong>窗口变窄自动精简</strong> ：终端分屏变窄时，它会自动缩短路径和进度条，保证排版整齐不错位。</li>
+</ul>
+<figure><img src="../../images/agy-statusline/anatomy.png"
+			alt="Figure 3: 一张图看懂状态栏各部分含义"><figcaption>
+			<p><span class="figure-number">Figure 3: </span>一张图看懂状态栏各部分含义</p>
+		</figcaption>
+</figure>
+
+<h2 id="怎么安装-两步搞定">怎么安装？两步搞定</h2>
+<p>它已经打包成了 <code>agy</code> 原生插件， <strong>电脑上不需要安装任何编程环境</strong> ，直接按下面两步来就行：</p>
+<p>第一步，在终端里安装插件：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>agy plugin install https://github.com/devbins/agy-statusline.git
+</span></span></code></pre></div><p>第二步，打开 <code>agy</code> 对话，发送下面这句指令完成自动安装和配置：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>/agy-statusline:agy-statusline-setup
+</span></span></code></pre></div><p>安装脚本会自动根据你的系统下载对应的现成程序，并帮你改好设置。最后重启一下 <code>agy</code> （或者在会话里输入 <code>/statusline on</code> ），底部状态栏就出现了。</p>
+<figure><img src="../../images/agy-statusline/install-steps.png"
+			alt="Figure 4: 两步完成插件安装与自动配置"><figcaption>
+			<p><span class="figure-number">Figure 4: </span>两步完成插件安装与自动配置</p>
+		</figcaption>
+</figure>
+
+<p>如果你想按自己的习惯微调，配置指令后面还可以顺手加上几个小开关：想顺便看本次会话大概花了多少钱，加 <code>--show-cost</code> ；想把所有额度桶全部列出来，加 <code>--all-quotas</code> ；不喜欢外面的圆角边框，加 <code>--no-box</code> ；以后想卸载还原，跑一次 <code>--uninstall</code> 就行。</p>
+<h2 id="小巧又顺手">小巧又顺手</h2>
+<p>这个状态栏用零外部依赖的 Rust 写成，整个程序不到 400KB，每次刷新都在毫秒级完成，不会拖慢终端响应；哪怕你的项目文件夹名字带中文，边框也能严丝合缝对齐。</p>
+<h2 id="项目地址">项目地址</h2>
+<p>项目已经开源在 GitHub，欢迎去点个 Star 或体验试用：</p>
+<ul>
+<li><strong>GitHub 仓库</strong> ： <a href="https://github.com/devbins/agy-statusline">https://github.com/devbins/agy-statusline</a></li>
+</ul>
+<p>如果你身边也有朋友在用 <code>agy</code> ，欢迎把这篇小工具推荐转给他！</p>
+    </div>
+
+    <div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">Author</span>
+    <span class="item-content"></span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">LastMod</span>
+    <span class="item-content">
+        2026-12-08
+        
+    </span>
+  </p>
+  
+  <p class="copyright-item">
+    <span class="item-title">License</span>
+    <span class="item-content"><a rel="license noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></span>
+  </p>
+</div>
+
+
+<footer class="post-footer">
+      
+      <nav class="post-nav">
+        
+        <a class="next" href="../../post/antigravity-telemetry/">
+            <span class="next-text nav-default">关掉 Antigravity 的遥测：官方那个开关，只关了一半</span>
+            <span class="next-text nav-mobile">Next</span>
+            <i class="iconfont icon-right"></i>
+          </a>
+      </nav>
+    </footer>
+  </article>
+        </div>
+        <div id="gitalk-container"></div>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+      var gitalk = new Gitalk({
+        id: '2026-12-08 00:00:00 \u002b0000 UTC',
+        title: '给 Antigravity CLI 装一块“仪表盘”：额度、模式一眼看清',
+        clientID: '1234e4dd9e0ad49470be',
+        clientSecret: '9acb7351fca3dcca6d3cc50be8a1d2cf329f4163',
+        repo: 'devbins.github.io',
+        owner: 'devbins',
+        admin: ['devbins'],
+        body: decodeURI(location.href)
+      });
+      gitalk.render('gitalk-container');
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="https://github.com/gitalk/gitalk">comments powered by gitalk.</a></noscript>
+
+  
+
+  
+
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="social-links">
+      <a href="binshengh@gmail.com" class="iconfont icon-email" title="email"></a>
+      <a href="https://github.com/devbins" class="iconfont icon-github" title="github"></a>
+  
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io"
+      >Hugo</a
+    >
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme -
+    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even"
+      >Even</a
+    >
+  </span>
+
+  
+
+  <span class="copyright-year">
+    &copy;
+    2016 -
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span></span>
+  </span>
+</div>
+
+    </footer>
+
+    <div class="back-to-top" id="back-to-top">
+      <i class="iconfont icon-up"></i>
+    </div>
+  </div>
+  <script src="../../lib/highlight/highlight.pack.js?v=20171001"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+
+
+
+<script type="text/javascript" src="../../js/main.min.4ae89da218555efa0e7093a20b92017d2e1202b66fff9fc2edf4cb8d44b44c6e.js"></script>
+
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQCM0BT4H5"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-PQCM0BT4H5');
+        }
+      </script>
+
+
+
+
+
+
+</body>
+</html>
