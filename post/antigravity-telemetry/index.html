@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>关掉 Antigravity 的遥测：官方那个开关，只关了一半 - devbins blog</title>
+  <meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+<meta name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+
+<meta name="author" content="" /><meta name="description" content=" 一个开关，两种理解 Antigravity 设置里确实有一个「Enable Telemetry」，位置在「设置 → 账户」，关掉它，界面上的提示就消失了，很多人到这一步就结束了。
+但过去一个月，社区里反复出现同一类帖子：开关关了，代理流量还在涨。有人抓到单条连接 22 分钟上传 71 MB、下载 0.1 MB；有人算出一天上行二十多个 GB。这些数字口径不一、也没被 Google 逐项确认，但指向同一个事实—— 关掉开关，只关掉了「用于改进产品」的那部分，后台诊断上传是另一套逻辑。
+这篇文章把三件事分开讲清楚：官方开关管什么、管不到什么、管不到的部分怎么补。
+" /><meta name="keywords" content="devbins, Emacs, ArchLinux" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.171.1 with theme even" />
+
+
+<link rel="canonical" href="http://localhost:1313/post/antigravity-telemetry/" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+<link rel="manifest" href="../../manifest.json">
+<link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+<link href="../../sass/main.min.2affc4eeb082c85c753a996c155d83ad5d0f1b638993a18a46fbc26e5100a318.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
+
+
+<meta property="og:url" content="http://localhost:1313/post/antigravity-telemetry/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="关掉 Antigravity 的遥测：官方那个开关，只关了一半">
+	<meta property="og:description" content="一个开关，两种理解 Antigravity 设置里确实有一个「Enable Telemetry」，位置在「设置 → 账户」，关掉它，界面上的提示就消失了，很多人到这一步就结束了。
+但过去一个月，社区里反复出现同一类帖子：开关关了，代理流量还在涨。有人抓到单条连接 22 分钟上传 71 MB、下载 0.1 MB；有人算出一天上行二十多个 GB。这些数字口径不一、也没被 Google 逐项确认，但指向同一个事实—— 关掉开关，只关掉了「用于改进产品」的那部分，后台诊断上传是另一套逻辑。
+这篇文章把三件事分开讲清楚：官方开关管什么、管不到什么、管不到的部分怎么补。">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-07T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-07T00:00:00+00:00">
+		<meta property="article:tag" content="Antigravity">
+
+	<meta itemprop="name" content="关掉 Antigravity 的遥测：官方那个开关，只关了一半">
+	<meta itemprop="description" content="一个开关，两种理解 Antigravity 设置里确实有一个「Enable Telemetry」，位置在「设置 → 账户」，关掉它，界面上的提示就消失了，很多人到这一步就结束了。
+但过去一个月，社区里反复出现同一类帖子：开关关了，代理流量还在涨。有人抓到单条连接 22 分钟上传 71 MB、下载 0.1 MB；有人算出一天上行二十多个 GB。这些数字口径不一、也没被 Google 逐项确认，但指向同一个事实—— 关掉开关，只关掉了「用于改进产品」的那部分，后台诊断上传是另一套逻辑。
+这篇文章把三件事分开讲清楚：官方开关管什么、管不到什么、管不到的部分怎么补。">
+	<meta itemprop="datePublished" content="2026-12-07T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-07T00:00:00+00:00">
+	<meta itemprop="wordCount" content="2191">
+	<meta itemprop="keywords" content="Antigravity">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="关掉 Antigravity 的遥测：官方那个开关，只关了一半">
+	<meta name="twitter:description" content="一个开关，两种理解 Antigravity 设置里确实有一个「Enable Telemetry」，位置在「设置 → 账户」，关掉它，界面上的提示就消失了，很多人到这一步就结束了。
+但过去一个月，社区里反复出现同一类帖子：开关关了，代理流量还在涨。有人抓到单条连接 22 分钟上传 71 MB、下载 0.1 MB；有人算出一天上行二十多个 GB。这些数字口径不一、也没被 Google 逐项确认，但指向同一个事实—— 关掉开关，只关掉了「用于改进产品」的那部分，后台诊断上传是另一套逻辑。
+这篇文章把三件事分开讲清楚：官方开关管什么、管不到什么、管不到的部分怎么补。">
+ <meta property="og:url" content="http://localhost:1313/post/antigravity-telemetry/">
+	<meta property="og:site_name" content="devbins blog">
+	<meta property="og:title" content="关掉 Antigravity 的遥测：官方那个开关，只关了一半">
+	<meta property="og:description" content="一个开关，两种理解 Antigravity 设置里确实有一个「Enable Telemetry」，位置在「设置 → 账户」，关掉它，界面上的提示就消失了，很多人到这一步就结束了。
+但过去一个月，社区里反复出现同一类帖子：开关关了，代理流量还在涨。有人抓到单条连接 22 分钟上传 71 MB、下载 0.1 MB；有人算出一天上行二十多个 GB。这些数字口径不一、也没被 Google 逐项确认，但指向同一个事实—— 关掉开关，只关掉了「用于改进产品」的那部分，后台诊断上传是另一套逻辑。
+这篇文章把三件事分开讲清楚：官方开关管什么、管不到什么、管不到的部分怎么补。">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-07T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-07T00:00:00+00:00">
+		<meta property="article:tag" content="Antigravity">
+
+	<meta itemprop="name" content="关掉 Antigravity 的遥测：官方那个开关，只关了一半">
+	<meta itemprop="description" content="一个开关，两种理解 Antigravity 设置里确实有一个「Enable Telemetry」，位置在「设置 → 账户」，关掉它，界面上的提示就消失了，很多人到这一步就结束了。
+但过去一个月，社区里反复出现同一类帖子：开关关了，代理流量还在涨。有人抓到单条连接 22 分钟上传 71 MB、下载 0.1 MB；有人算出一天上行二十多个 GB。这些数字口径不一、也没被 Google 逐项确认，但指向同一个事实—— 关掉开关，只关掉了「用于改进产品」的那部分，后台诊断上传是另一套逻辑。
+这篇文章把三件事分开讲清楚：官方开关管什么、管不到什么、管不到的部分怎么补。">
+	<meta itemprop="datePublished" content="2026-12-07T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-07T00:00:00+00:00">
+	<meta itemprop="wordCount" content="2191">
+	<meta itemprop="keywords" content="Antigravity">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="关掉 Antigravity 的遥测：官方那个开关，只关了一半">
+	<meta name="twitter:description" content="一个开关，两种理解 Antigravity 设置里确实有一个「Enable Telemetry」，位置在「设置 → 账户」，关掉它，界面上的提示就消失了，很多人到这一步就结束了。
+但过去一个月，社区里反复出现同一类帖子：开关关了，代理流量还在涨。有人抓到单条连接 22 分钟上传 71 MB、下载 0.1 MB；有人算出一天上行二十多个 GB。这些数字口径不一、也没被 Google 逐项确认，但指向同一个事实—— 关掉开关，只关掉了「用于改进产品」的那部分，后台诊断上传是另一套逻辑。
+这篇文章把三件事分开讲清楚：官方开关管什么、管不到什么、管不到的部分怎么补。">
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+</head>
+<body>
+  <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="../../" class="logo">devbins</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <a href="../../">
+        <li class="mobile-menu-item">Home</li>
+      </a><a href="../../post/">
+        <li class="mobile-menu-item">Archives</li>
+      </a><a href="../../tags/">
+        <li class="mobile-menu-item">Tags</li>
+      </a><a href="../../categories/">
+        <li class="mobile-menu-item">Categories</li>
+      </a><a href="../../about/">
+        <li class="mobile-menu-item">About</li>
+      </a>
+  </ul>
+
+  
+
+
+</nav>
+
+  <div class="container" id="mobile-panel">
+    <header id="header" class="header">
+        <div class="logo-wrapper">
+  <a href="../../" class="logo">devbins</a>
+</div>
+
+
+
+
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    <li class="menu-item">
+        <a class="menu-item-link" href="../../">Home</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../post/">Archives</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../tags/">Tags</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../categories/">Categories</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="../../about/">About</a>
+      </li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main id="main" class="main">
+      <div class="content-wrapper">
+        <div id="content" class="content">
+          <article class="post">
+    
+    <header class="post-header">
+      <h1 class="post-title">关掉 Antigravity 的遥测：官方那个开关，只关了一半</h1>
+
+      <div class="post-meta">
+        <span class="post-time"> 2026-12-07 </span>
+        <div class="post-category">
+            <a href="../../categories/ai/"> AI </a>
+            </div>
+          <span class="more-meta"> 2191 words </span>
+          <span class="more-meta"> 5 mins read </span>
+        
+      </div>
+    </header>
+
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#一个开关-两种理解">一个开关，两种理解</a></li>
+    <li><a href="#一-先关官方开关-30-秒">一、先关官方开关（30 秒）</a></li>
+    <li><a href="#二-为什么关了还在传">二、为什么关了还在传</a></li>
+    <li><a href="#三-把上传真正掐断">三、把上传真正掐断</a>
+      <ul>
+        <li><a href="#方案-a-hosts-单机-最省事">方案 A：hosts（单机、最省事）</a></li>
+        <li><a href="#方案-b-代理规则-有-clash-surge-这类工具">方案 B：代理规则（有 Clash / Surge 这类工具）</a></li>
+      </ul>
+    </li>
+    <li><a href="#四-顺手处理崩溃转储-linux-用户">四、顺手处理崩溃转储（Linux 用户）</a></li>
+    <li><a href="#五-关遥测-不训练">五、关遥测 ≠ 不训练</a></li>
+    <li><a href="#六-怎么验证真的关了">六、怎么验证真的关了</a></li>
+    <li><a href="#七-别信这几条">七、别信这几条</a></li>
+    <li><a href="#收尾">收尾</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+    <div class="post-content">
+      <figure><img src="../../images/antigravity-telemetry/cover.png">
+</figure>
+
+<h2 id="一个开关-两种理解">一个开关，两种理解</h2>
+<p>Antigravity 设置里确实有一个「Enable Telemetry」，位置在「设置 → 账户」，关掉它，界面上的提示就消失了，很多人到这一步就结束了。</p>
+<p>但过去一个月，社区里反复出现同一类帖子：开关关了，代理流量还在涨。有人抓到单条连接 22 分钟上传 71 MB、下载 0.1 MB；有人算出一天上行二十多个 GB。这些数字口径不一、也没被 Google 逐项确认，但指向同一个事实—— <strong>关掉开关，只关掉了「用于改进产品」的那部分，后台诊断上传是另一套逻辑。</strong></p>
+<p>这篇文章把三件事分开讲清楚：官方开关管什么、管不到什么、管不到的部分怎么补。</p>
+<h2 id="一-先关官方开关-30-秒">一、先关官方开关（30 秒）</h2>
+<p>桌面端路径： <strong>设置 → 账户 → 启用遥测</strong> ，关掉。</p>
+<p>官方文档的原话是：开启后，Antigravity 会收集交互，用于评估、开发和改进 Antigravity 以及支撑它的模型。反过来说，关掉就停止这类交互数据的上报。</p>
+<p>两个容易忽略的细节：</p>
+<ul>
+<li>这个选择 <strong>保存在账号上</strong> ，不写进 <code>settings.json</code> 。换一台机器、重装一次，要重新关。</li>
+<li>商业版（Workspace / Gemini Enterprise）账号该选项 <strong>默认关闭且始终关闭</strong> ，设置里可能根本看不到这一项。用公司账号的人不用折腾。</li>
+</ul>
+<p>CLI 端（ <code>agy</code> ）同理，在会话里敲 <code>/config</code> ，找到 Enable Telemetry 关掉。社区反馈的配置文件位置是 <code>~/.gemini/antigravity-cli/settings.json</code> ，键为 <code>&quot;enableTelemetry&quot;: false</code> ；但按官方说法这个状态同样跟着账号走，写进文件只是让本机配置看起来一致，不能替代账号层面的关闭。不过我没找到。</p>
+<p>桌面端还有个社区记录的等价键 <code>&quot;antigravity.account.enableTelemetry&quot;: false</code> ，写在 <code>~/.config/Antigravity/User/settings.json</code> （Windows 是 <code>%APPDATA%\Antigravity\User\settings.json</code> ）。它不是官方文档里的配置项，同样没找到。账号级状态优先级更高，别指望只靠它。</p>
+<h2 id="二-为什么关了还在传">二、为什么关了还在传</h2>
+<p>真正上传的是 <code>language_server</code> 这个后台进程，目标是 <code>play.googleapis.com/log</code> ——Google 内部的 Clearcut 日志通道，和模型调用走的 <code>daily-cloudcode-pa.googleapis.com</code> 不是一条链路。</p>
+<figure><img src="../../images/antigravity-telemetry/channels.png">
+</figure>
+
+<p>GitHub 上有一个专门的 issue 记录这件事：关闭官方遥测选项后， <code>language_server</code> 仍持续向该地址 POST，失败时 <code>language_server.log</code> 里大约每 5–10 秒重试一次，报错是 <code>Post &quot;https://play.googleapis.com/log&quot;: EOF</code> 。二进制里也能搜到 <code>Uploading error to Clearcut</code> 这类字符串。</p>
+<p>这类上传和你的使用量基本无关：空转也在传，失败还重试，所以才会出现「没怎么用，流量却跑完了」的情况。</p>
+<p>Google 在 v2.35.1（2026-11-24）的更新日志里承认并修了一个相关问题：后台诊断上传以未压缩、无批次上限的方式发送，占用过多上行带宽并导致大请求失败。v2.36.0 没有再列相关修复。也就是说， <strong>升级能缓解流量放大，但没改变「关不掉」这件事本身</strong> 。</p>
+<h2 id="三-把上传真正掐断">三、把上传真正掐断</h2>
+<p>UI 关完，剩下只能靠网络层。两条路，选一条，别混着来。</p>
+<figure><img src="../../images/antigravity-telemetry/blocking.png">
+</figure>
+
+<h3 id="方案-a-hosts-单机-最省事">方案 A：hosts（单机、最省事）</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># Linux / macOS</span>
+</span></span><span style="display:flex;"><span>sudo sh -c <span style="color:#e6db74">&#39;echo &#34;0.0.0.0 play.googleapis.com&#34; &gt;&gt; /etc/hosts&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Windows：编辑 C:\Windows\System32\drivers\etc\hosts，加同一行</span>
+</span></span></code></pre></div><p>保存后刷新 DNS 缓存，然后 <strong>完全退出</strong> Antigravity 再启动（托盘里也要退干净）。</p>
+<p>代价：这台机器上任何依赖 <code>play.googleapis.com</code> 的东西都会失效。桌面端一般无所谓，但如果你同一台机器上跑着 Android 开发、Play 相关工具，先想清楚。</p>
+<h3 id="方案-b-代理规则-有-clash-surge-这类工具">方案 B：代理规则（有 Clash / Surge 这类工具）</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ae81ff">DOMAIN,play.googleapis.com,REJECT</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">DOMAIN,www.google-analytics.com,REJECT</span>
+</span></span></code></pre></div><p>三个注意点，都是踩过的坑：</p>
+<ol>
+<li>规则必须排在 <code>DOMAIN-SUFFIX,googleapis.com</code> 这类泛域名规则 <strong>前面</strong> ，否则永远不命中。</li>
+<li>macOS 上别加 <code>PROCESS-NAME</code> 限定——内核拿不到进程名，规则会静默失效。</li>
+<li>只加在自己这台机器上。同步到软路由或手机，可能连带影响 Play 商店的更新。</li>
+</ol>
+<p>最忌讳的是「半拦」：DNS 能解析、TCP 连不上。那样 <code>language_server</code> 会一直重试，日志刷屏，某些情况下还会把远程会话拖崩。要么彻底 REJECT，要么别拦。</p>
+<h2 id="四-顺手处理崩溃转储-linux-用户">四、顺手处理崩溃转储（Linux 用户）</h2>
+<p>Linux 上 Antigravity 崩溃时，systemd-coredump 可能写一个接近 8 GB 的核心转储，小根分区直接满盘。这个和遥测无关，但同属「后台偷偷吃资源」，一起处理掉：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#75715e"># /etc/systemd/coredump.conf</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Coredump]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Storage</span><span style="color:#f92672">=</span><span style="color:#e6db74">none</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ProcessSizeMax</span><span style="color:#f92672">=</span><span style="color:#e6db74">0</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>sudo systemctl daemon-reload
+</span></span></code></pre></div><p>这样崩溃事件仍会记进 journal，只是不再落盘转储。</p>
+<h2 id="五-关遥测-不训练">五、关遥测 ≠ 不训练</h2>
+<p>这是最容易被标题党混淆的一点，必须单独说。</p>
+<p>关掉 Enable Telemetry，停的是「用于改进产品」的日志上报。官方同时明确：为提供服务、处理反馈、维护安全所需的数据仍会处理。换句话说， <strong>这不是一个「什么都不上传」的开关</strong> 。</p>
+<p>至于「提示词和代码会不会进训练」，那是账号层面的另一套设置，个人账号要去 Gemini 应用的活动记录里处理，和 Antigravity 这个开关不是一回事。在意这一点的，去看 Google 账号的「Gemini 应用活动」，别在 IDE 里找。</p>
+<p>想要干净的口径，商业版账号是唯一一条明确路径：遥测默认关，且按 Google Cloud 条款走。</p>
+<h2 id="六-怎么验证真的关了">六、怎么验证真的关了</h2>
+<p>三步，从粗到细：</p>
+<figure><img src="../../images/antigravity-telemetry/verify.png">
+</figure>
+
+<ol>
+<li>看连接： <code>ss -tnp | grep language_server</code> （macOS 用 <code>lsof -i -n -P | grep language_server</code> ），正常情况下不应该再出现指向 <code>play.googleapis.com:443</code> 的长连接。</li>
+<li>看日志： <code>~/.config/Antigravity/logs/language_server.log</code> ，搜 <code>Clearcut</code> 或 <code>play.googleapis.com</code> ，没有新的重试行就是干净的。</li>
+<li>看流量：代理工具里按域名统计，观察半小时，确认没有持续上行。</li>
+</ol>
+<p>只做第 1 步容易误判——连接是短连接、断断续续的，得看一段时间。</p>
+<h2 id="七-别信这几条">七、别信这几条</h2>
+<p>这个话题下已经混进不少编造内容，顺手排掉：</p>
+<ul>
+<li><strong>「设置环境变量即可关闭」</strong> ： <code>ANTIGRAVITY_TELEMETRY=false</code> ——目前没有任何官方环境变量能关遥测。CLI 公开的 <code>AGY_*</code> 、 <code>GEMINI_API_KEY</code> 这些都不含遥测开关。</li>
+<li><strong>「拦截这两个域名」</strong> ： <code>telemetry.antigravity.dev</code> 和 <code>metrics.antigravity.io</code> ——这两个域名在实测和官方信息里都找不到对应，属于 AI 生成的假教程。真正要拦的是 <code>play.googleapis.com</code> 。</li>
+<li><strong>「改 settings.json 就够了」</strong> ——账号级状态优先，改文件不保证生效。</li>
+<li><strong>「关了遥测就不会崩、不会卡」</strong> ——两回事，别把稳定性问题归到遥测上。</li>
+</ul>
+<h2 id="收尾">收尾</h2>
+<p>按重要性排，其实只有三件事值得做：</p>
+<ol>
+<li>关 Enable Telemetry（顺手把 Remote Control 也关掉，不用的时候退出应用）；</li>
+<li>在 hosts 或代理里彻底拦掉 <code>play.googleapis.com</code> ，别半拦；</li>
+<li>升级到 v2.35.1 以上，避免未压缩上传把上行打满。</li>
+</ol>
+<p>剩下的「关了就绝对不上传任何数据」是做不到的，官方口径里本来就留了服务与安全所需的例外。知道边界在哪，比相信一个开关更靠谱。</p>
+    </div>
+
+    <div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">Author</span>
+    <span class="item-content"></span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">LastMod</span>
+    <span class="item-content">
+        2026-12-07
+        
+    </span>
+  </p>
+  
+  <p class="copyright-item">
+    <span class="item-title">License</span>
+    <span class="item-content"><a rel="license noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></span>
+  </p>
+</div>
+
+
+<footer class="post-footer">
+      <div class="post-tags">
+          <a href="../../tags/antigravity/">Antigravity</a>
+          </div>
+      <nav class="post-nav">
+        <a class="prev" href="../../post/mole-mac-clean/">
+            <i class="iconfont icon-left"></i>
+            <span class="prev-text nav-default">Mole 完全指南：常用命令和最佳实践</span>
+            <span class="prev-text nav-mobile">Prev</span>
+          </a>
+        <a class="next" href="../../post/antigravity-vs-gemini-quota/">
+            <span class="next-text nav-default">Antigravity 额度用完别急：Gemini App 还有一份</span>
+            <span class="next-text nav-mobile">Next</span>
+            <i class="iconfont icon-right"></i>
+          </a>
+      </nav>
+    </footer>
+  </article>
+        </div>
+        <div id="gitalk-container"></div>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+      var gitalk = new Gitalk({
+        id: '2026-12-07 00:00:00 \u002b0000 UTC',
+        title: '关掉 Antigravity 的遥测：官方那个开关，只关了一半',
+        clientID: '1234e4dd9e0ad49470be',
+        clientSecret: '9acb7351fca3dcca6d3cc50be8a1d2cf329f4163',
+        repo: 'devbins.github.io',
+        owner: 'devbins',
+        admin: ['devbins'],
+        body: decodeURI(location.href)
+      });
+      gitalk.render('gitalk-container');
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="https://github.com/gitalk/gitalk">comments powered by gitalk.</a></noscript>
+
+  
+
+  
+
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="social-links">
+      <a href="binshengh@gmail.com" class="iconfont icon-email" title="email"></a>
+      <a href="https://github.com/devbins" class="iconfont icon-github" title="github"></a>
+  
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io"
+      >Hugo</a
+    >
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme -
+    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even"
+      >Even</a
+    >
+  </span>
+
+  
+
+  <span class="copyright-year">
+    &copy;
+    2016 -
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span></span>
+  </span>
+</div>
+
+    </footer>
+
+    <div class="back-to-top" id="back-to-top">
+      <i class="iconfont icon-up"></i>
+    </div>
+  </div>
+  <script src="../../lib/highlight/highlight.pack.js?v=20171001"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+
+
+
+<script type="text/javascript" src="../../js/main.min.4ae89da218555efa0e7093a20b92017d2e1202b66fff9fc2edf4cb8d44b44c6e.js"></script>
+
+
+
+
+
+
+
+
+</body>
+</html>
